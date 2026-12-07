@@ -1,0 +1,50 @@
+name: Monitorar fontes oficiais de ITBI
+
+on:
+  schedule:
+    # Segunda-feira às 04:00 no horário de Brasília (07:00 UTC).
+    - cron: "0 7 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: monitorar-fontes-itbi
+  cancel-in-progress: false
+
+jobs:
+  monitorar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Baixar repositório
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Consultar portais oficiais
+        id: monitor
+        continue-on-error: true
+        run: python scripts/monitorar_fontes_itbi.py
+
+      - name: Registrar relatório no clone
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data/status-fontes.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Atualiza monitoramento das fontes oficiais de ITBI"
+            git push
+          else
+            echo "Sem alterações nos metadados das fontes."
+          fi
+
+      - name: Falhar se alguma fonte exigir revisão
+        if: steps.monitor.outcome == 'failure'
+        run: |
+          echo "Uma ou mais fontes oficiais falharam ou precisam de revisão. Consulte docs/data/status-fontes.json."
+          exit 1
