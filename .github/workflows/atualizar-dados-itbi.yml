@@ -35,13 +35,21 @@ jobs:
       - name: Instalar dependência para planilhas oficiais
         run: python -m pip install --upgrade openpyxl
 
-      - name: Baixar e validar fontes oficiais
-        run: python docs/scripts/atualizar_bases_itbi.py --city all
+      # Porto Alegre é a prioridade: sua atualização não pode ser descartada
+      # por uma incompatibilidade independente na planilha de São Paulo.
+      - name: Atualizar e validar Porto Alegre
+        run: python docs/scripts/atualizar_bases_itbi.py --city poa
 
       - name: Regenerar estatísticas de Porto Alegre
         run: python docs/scripts/gerar_estatisticas_poa.py
 
-      - name: Atualizar datas de referência
+      # São Paulo continua sendo tentada, mas uma mudança no XLSX não bloqueia POA.
+      - name: Atualizar e validar São Paulo
+        id: atualizar_sp
+        continue-on-error: true
+        run: python docs/scripts/atualizar_bases_itbi.py --city sp
+
+      - name: Atualizar data de referência de Porto Alegre
         run: |
           python - <<'PY'
           import json
@@ -49,6 +57,17 @@ jobs:
           p = Path("docs/data/atualizacoes.json")
           data = json.loads(p.read_text(encoding="utf-8"))
           data["porto-alegre"]["fonte_atualizada_em"] = "06/12/2026"
+          p.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+          PY
+
+      - name: Atualizar data de referência de São Paulo
+        if: steps.atualizar_sp.outcome == 'success'
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p = Path("docs/data/atualizacoes.json")
+          data = json.loads(p.read_text(encoding="utf-8"))
           data["sao-paulo"]["fonte_atualizada_em"] = "26/11/2026"
           p.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
           PY
