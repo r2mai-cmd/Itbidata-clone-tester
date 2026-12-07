@@ -99,11 +99,24 @@ def update_poa():
 
     rows = []
     reader = csv.reader(io.StringIO(text), delimiter=";", quotechar="'")
+    source_has_numero_guia = False
     for row in reader:
         if not row or not any(str(x).strip() for x in row):
             continue
+        # A versão atual do portal acrescentou numero_guia como primeira coluna.
+        # O site usa o layout legado de 18 campos; descartamos apenas esse ID
+        # adicional, identificado pelo cabeçalho oficial, nunca por posição às cegas.
+        if not rows:
+            first = str(row[0]).strip().strip("'").strip('"').lstrip("\\ufeff").lower()
+            if len(row) == COLS + 1 and first == "numero_guia":
+                source_has_numero_guia = True
+                row = row[1:]
+        elif source_has_numero_guia and len(row) == COLS + 1:
+            row = row[1:]
         if len(row) != COLS:
-            raise RuntimeError(f"Porto Alegre: esperado {COLS} colunas, recebido {len(row)}.")
+            raise RuntimeError(
+                f"Porto Alegre: esperado {COLS} colunas compatíveis, recebido {len(row)}."
+            )
         rows.append([str(x).strip() for x in row])
     if len(rows) < 1000:
         raise RuntimeError(f"Porto Alegre: apenas {len(rows)} linhas; atualização recusada.")
