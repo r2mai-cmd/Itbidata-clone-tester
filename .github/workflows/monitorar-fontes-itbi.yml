@@ -3,14 +3,14 @@ name: Monitorar fontes oficiais de ITBI
 on:
   schedule:
     # Segunda-feira às 04:00 no horário de Brasília (07:00 UTC).
-    - cron: "0 7 * * 1"
+    - cron: "0 8 * * 1"
   workflow_dispatch:
 
 permissions:
   contents: write
 
 concurrency:
-  group: monitorar-fontes-itbi
+  group: atualizar-bases-itbi
   cancel-in-progress: false
 
 jobs:
