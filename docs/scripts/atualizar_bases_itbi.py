@@ -98,7 +98,7 @@ def update_poa():
         raise RuntimeError("Não foi possível decodificar CSV de Porto Alegre.")
 
     rows = []
-    reader = csv.reader(io.StringIO(text), delimiter=";", quotechar="'")
+    reader = csv.reader(io.StringIO(text), delimiter=";", quotechar='"')
     source_has_numero_guia = False
     for row in reader:
         if not row or not any(str(x).strip() for x in row):
