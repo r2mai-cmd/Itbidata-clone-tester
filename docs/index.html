@@ -1194,7 +1194,7 @@ html, body {
   function mapearCabecalhoPoa(campos) {
     var mapa = {};
     campos.forEach(function (nome, indice) {
-      var chave = String(nome || "").replace(/^\\uFEFF/, "").trim().toLowerCase();
+      var chave = String(nome || "").replace(/^\uFEFF/, "").trim().toLowerCase();
       mapa[chave] = indice;
     });
     return mapa;
@@ -1216,7 +1216,7 @@ html, body {
       if (indice === undefined) return null;
       var v = campos[indice];
       if (v === undefined || v === null) return null;
-      v = String(v).trim().replace(/^\\uFEFF/, "");
+      v = String(v).trim().replace(/^\uFEFF/, "");
       return v === "" ? null : v;
     }
     function num(nome) {
@@ -1397,7 +1397,7 @@ html, body {
         });
       },
       processarCsv: function (texto, ano) {
-        var linhas = texto.replace(/^\\uFEFF/, "").split("\n");
+        var linhas = texto.replace(/^\uFEFF/, "").split("\n");
         var registros = [];
         // Usa os nomes das colunas, não posições fixas: a prefeitura passou a
         // incluir numero_guia no início e a variar o estilo de aspas dos campos.
