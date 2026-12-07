@@ -1035,43 +1035,40 @@ html, body {
   var cacheCsv = {};
 
   function parseLinhaCsv(linha) {
+    // Parser CSV com delimitador ponto e vírgula. Aceita campos entre aspas
+    // simples (bases antigas) ou duplas (publicações recentes da prefeitura).
     var resultado = [];
     var i = 0;
     var n = linha.length;
     while (i <= n) {
       if (i === n) {
-        if (resultado.length === 0 || linha.charAt(linha.length - 1) === ";") {
-          resultado.push("");
-        }
+        if (resultado.length === 0 || linha.charAt(n - 1) === ";") resultado.push("");
         break;
       }
-      if (linha.charAt(i) === "'") {
-        var sb = "";
+      var delimitador = linha.charAt(i);
+      if (delimitador === '"' || delimitador === "'") {
+        var valor = "";
         i++;
         while (i < n) {
-          if (linha.charAt(i) === "'") {
-            // Aspas duplicadas dentro de um campo representam apóstrofo,
-            // exceto quando a segunda aspa fecha um campo vazio ('').
-            if (i + 1 < n && linha.charAt(i + 1) === "'" &&
-                i + 2 < n && linha.charAt(i + 2) !== ";") {
-              sb += "'";
+          if (linha.charAt(i) === delimitador) {
+            if (i + 1 < n && linha.charAt(i + 1) === delimitador) {
+              valor += delimitador;
               i += 2;
             } else {
               i++;
               break;
             }
           } else {
-            sb += linha.charAt(i);
-            i++;
+            valor += linha.charAt(i++);
           }
         }
-        resultado.push(sb);
+        resultado.push(valor);
         while (i < n && linha.charAt(i) !== ";") i++;
         if (i < n) { i++; if (i === n) resultado.push(""); } else { break; }
       } else {
         var inicio = i;
         while (i < n && linha.charAt(i) !== ";") i++;
-        resultado.push(linha.substring(inicio, i));
+        resultado.push(linha.substring(inicio, i).trim());
         if (i < n) { i++; if (i === n) resultado.push(""); } else { break; }
       }
     }
@@ -1194,22 +1191,42 @@ html, body {
   }
 
 
-  function converterRegistroPoa(campos, ano) {
-    if (campos.length < 18) return null;
-    function c(i) {
-      var v = campos[i];
-      if (v === undefined) return null;
-      v = v.trim();
+  function mapearCabecalhoPoa(campos) {
+    var mapa = {};
+    campos.forEach(function (nome, indice) {
+      var chave = String(nome || "").replace(/^\\uFEFF/, "").trim().toLowerCase();
+      mapa[chave] = indice;
+    });
+    return mapa;
+  }
+
+  function converterRegistroPoa(campos, ano, mapaCabecalho) {
+    if (!campos || campos.length < 18) return null;
+    var legado = {
+      data_estimativa: 0, data_pagamento: 1, base_de_calculo: 2,
+      perc_transmitido: 3, finalidade_construcao: 4, logradouro: 5,
+      n_endereco: 6, n_unidade: 7, complemento_endereco: 8, bairro: 9,
+      cep: 10, area_total_terreno: 11, area_constr_total: 12,
+      area_constr_privativa: 13, ano_construcao: 14,
+      n_matricula_reg_imoveis: 15, n_zona_reg_imoveis: 16, situacao: 17
+    };
+    var mapa = mapaCabecalho || legado;
+    function c(nome) {
+      var indice = mapa[nome];
+      if (indice === undefined) return null;
+      var v = campos[indice];
+      if (v === undefined || v === null) return null;
+      v = String(v).trim().replace(/^\\uFEFF/, "");
       return v === "" ? null : v;
     }
-    function num(i) {
-      var v = c(i);
+    function num(nome) {
+      var v = c(nome);
       if (v === null) return null;
-      var n = parseFloat(v);
+      var n = parseFloat(v.replace(",", "."));
       return isNaN(n) ? null : n;
     }
-    var dataEstimativa = parseDataPoa(c(0));
-    var dataPagamento = parseDataPoa(c(1));
+    var dataEstimativa = parseDataPoa(c("data_estimativa"));
+    var dataPagamento = parseDataPoa(c("data_pagamento"));
     return {
       cidadeNome: "Porto Alegre",
       estadoSigla: "RS",
@@ -1217,22 +1234,22 @@ html, body {
       dataEstimativa: dataEstimativa,
       dataPagamento: dataPagamento,
       dataReferencia: dataPagamento || dataEstimativa,
-      baseCalculo: num(2),
-      percTransmitido: num(3),
-      finalidadeConstrucao: c(4),
-      logradouro: c(5),
-      numeroEndereco: c(6),
-      numeroUnidade: c(7),
-      complementoEndereco: c(8),
-      bairro: c(9),
-      cep: c(10),
-      areaTotalTerreno: num(11),
-      areaConstrTotal: num(12),
-      areaConstrPrivativa: num(13),
-      anoConstrucao: c(14) ? parseInt(c(14), 10) : null,
-      numeroMatricula: c(15),
-      numeroZona: c(16),
-      situacao: c(17)
+      baseCalculo: num("base_de_calculo"),
+      percTransmitido: num("perc_transmitido"),
+      finalidadeConstrucao: c("finalidade_construcao"),
+      logradouro: c("logradouro"),
+      numeroEndereco: c("n_endereco"),
+      numeroUnidade: c("n_unidade"),
+      complementoEndereco: c("complemento_endereco"),
+      bairro: c("bairro"),
+      cep: c("cep"),
+      areaTotalTerreno: num("area_total_terreno"),
+      areaConstrTotal: num("area_constr_total"),
+      areaConstrPrivativa: num("area_constr_privativa"),
+      anoConstrucao: c("ano_construcao") ? parseInt(c("ano_construcao"), 10) : null,
+      numeroMatricula: c("n_matricula_reg_imoveis"),
+      numeroZona: c("n_zona_reg_imoveis"),
+      situacao: c("situacao")
     };
   }
 
@@ -1380,17 +1397,16 @@ html, body {
         });
       },
       processarCsv: function (texto, ano) {
-        var linhas = texto.split("\n");
+        var linhas = texto.replace(/^\\uFEFF/, "").split("\n");
         var registros = [];
+        // Usa os nomes das colunas, não posições fixas: a prefeitura passou a
+        // incluir numero_guia no início e a variar o estilo de aspas dos campos.
+        var mapaCabecalho = mapearCabecalhoPoa(parseLinhaCsv(linhas[0].replace(/\r$/, "")));
         for (var i = 1; i < linhas.length; i++) {
           var linha = linhas[i].replace(/\r$/, "");
           if (!linha.trim()) continue;
           try {
-            var campos = parseLinhaCsv(linha);
-            // Desde 2026 a prefeitura acrescentou numero_guia como primeira coluna.
-            // O restante mantém o layout de 18 campos usado pelo conversor do site.
-            if (campos.length === 19) campos.shift();
-            var reg = converterRegistroPoa(campos, ano);
+            var reg = converterRegistroPoa(parseLinhaCsv(linha), ano, mapaCabecalho);
             if (reg) registros.push(corrigirValorPoaConhecido(reg));
           } catch (e) { /* ignora linha malformada */ }
         }
