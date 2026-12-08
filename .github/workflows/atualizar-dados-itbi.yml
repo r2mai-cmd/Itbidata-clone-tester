@@ -35,6 +35,7 @@ jobs:
       - name: Instalar dependência para planilhas oficiais
         run: python -m pip install --upgrade openpyxl
 
+      # Execução manual de atualização em 08/12/2026.
       # Porto Alegre é a prioridade: sua atualização não pode ser descartada
       # por uma incompatibilidade independente na planilha de São Paulo.
       - name: Atualizar e validar Porto Alegre
