@@ -1374,7 +1374,8 @@ html, body {
       chaveCache: function (ano) { return "poa_" + ano; },
       baixarCsv: function (ano) {
         var arquivoLocal = this.arquivoLocalPorAno[ano];
-        return fetch(arquivoLocal).then(function (resp) {
+        var url = arquivoLocal + "?v=20261207-clone-1";
+        return fetch(url, { cache: "no-store" }).then(function (resp) {
           if (!resp.ok) throw new Error("HTTP " + resp.status + " (arquivo local " + arquivoLocal + ")");
           return resp.text();
         });
@@ -1393,6 +1394,9 @@ html, body {
             var reg = converterRegistroPoa(campos, ano);
             if (reg) registros.push(corrigirValorPoaConhecido(reg));
           } catch (e) { /* ignora linha malformada */ }
+        }
+        if ((ano === 2025 || ano === 2026) && registros.length === 0) {
+          throw new Error("O CSV de Porto Alegre de " + ano + " foi carregado, mas nenhum registro pôde ser interpretado. Verifique o formato e o caminho do arquivo.");
         }
         return registros;
       }
