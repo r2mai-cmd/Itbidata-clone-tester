@@ -45,9 +45,7 @@ jobs:
       - name: Atualizar CSV oficial de Fortaleza
         run: |
           set -euo pipefail
-          curl -fL --retry 3 --retry-delay 5 -A "Mozilla/5.0 (compatible; ITBIDATA/1.0)" \\
-            "https://dados.fortaleza.ce.gov.br/dataset/32608ed2-e4ad-4cd2-b7bc-deea35dd189f/resource/46324d49-9809-4d32-8e5c-b4b570f067ce/download/dados_abertos_itbi_transacoes_imobiliarias.csv" \\
-            -o docs/data/itbi-fortaleza.csv
+          curl -fL --retry 3 --retry-delay 5 -A "Mozilla/5.0 (compatible; ITBIDATA/1.0)" "https://dados.fortaleza.ce.gov.br/dataset/32608ed2-e4ad-4cd2-b7bc-deea35dd189f/resource/46324d49-9809-4d32-8e5c-b4b570f067ce/download/dados_abertos_itbi_transacoes_imobiliarias.csv" -o docs/data/itbi-fortaleza.csv
           test "$(stat -c%s docs/data/itbi-fortaleza.csv)" -gt 1000
 
       - name: Regenerar estatísticas de Porto Alegre
