@@ -1238,12 +1238,60 @@ html, body {
 
   function parseDataFortaleza(texto) {
     if (!texto) return null;
-    var m = texto.trim().match(/^(\d{2})\/(\d{2})\/(\d{4})/);
-    if (!m) return null;
-    return { d: parseInt(m[1], 10), mo: parseInt(m[2], 10), y: parseInt(m[3], 10) };
+    texto = String(texto).trim();
+    var m = texto.match(/^(\d{2})\/(\d{2})\/(\d{4})/);
+    if (m) return { d: parseInt(m[1], 10), mo: parseInt(m[2], 10), y: parseInt(m[3], 10) };
+    m = texto.match(/^(\d{4})-(\d{2})-(\d{2})/);
+    if (m) return { d: parseInt(m[3], 10), mo: parseInt(m[2], 10), y: parseInt(m[1], 10) };
+    return null;
   }
 
   function converterRegistroFortaleza(campos, anoPedido) {
+    // Layout oficial atual do portal de Fortaleza: 18 colunas.
+    // Esta versão contém dados cadastrais/geográficos do imóvel, sem valor
+    // de avaliação ou data de pagamento. Não confundir índices com o layout antigo.
+    if (campos.length === 18) {
+      function atual(i) {
+        var v = campos[i];
+        if (v === undefined || v === null) return null;
+        v = String(v).trim();
+        return v === "" ? null : v;
+      }
+      function numeroAtual(i) {
+        var v = atual(i);
+        if (v === null) return null;
+        var n = parseFloat(v.replace(",", "."));
+        return isNaN(n) ? null : n;
+      }
+      var exercicio = parseInt(atual(4), 10);
+      if (exercicio !== anoPedido) return null;
+      var dataCadastro = parseDataFortaleza(atual(5));
+      var dataConstrucaoAtual = parseDataFortaleza(atual(16));
+      return {
+        cidadeNome: "Fortaleza",
+        estadoSigla: "CE",
+        ano: exercicio,
+        dataEstimativa: dataCadastro,
+        dataPagamento: null,
+        dataReferencia: dataCadastro,
+        baseCalculo: null,
+        percTransmitido: numeroAtual(13) !== null ? numeroAtual(13) * 100 : null,
+        finalidadeConstrucao: null,
+        logradouro: atual(8),
+        numeroEndereco: atual(9),
+        numeroUnidade: null,
+        complementoEndereco: null,
+        bairro: atual(7),
+        cep: atual(6),
+        areaTotalTerreno: numeroAtual(14),
+        areaConstrTotal: numeroAtual(15),
+        areaConstrPrivativa: null,
+        anoConstrucao: dataConstrucaoAtual ? dataConstrucaoAtual.y : null,
+        numeroMatricula: atual(1),
+        numeroZona: null,
+        situacao: null
+      };
+    }
     if (campos.length < 31) return null;
     function c(i) {
       var v = campos[i];
@@ -1407,7 +1455,7 @@ html, body {
       arquivoLocal: "data/itbi-fortaleza.csv",
       chaveCache: function () { return "fortaleza_completo"; },
       baixarCsv: function () {
-        return fetch(this.arquivoLocal).then(function (resp) {
+        return fetch(this.arquivoLocal + "?v=20261208-fortaleza-18col").then(function (resp) {
           if (!resp.ok) throw new Error("HTTP " + resp.status + " (arquivo local itbi-fortaleza.csv)");
           return resp.arrayBuffer();
         }).then(function (buffer) {
