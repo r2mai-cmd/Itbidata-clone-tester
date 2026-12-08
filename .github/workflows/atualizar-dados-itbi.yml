@@ -7,6 +7,7 @@ on:
       - ".github/workflows/atualizar-dados-itbi.yml"
       - "docs/scripts/atualizar_bases_itbi.py"
       - "docs/scripts/gerar_estatisticas_poa.py"
+      # Execução de atualização integral solicitada em 08/12/2026.
   schedule:
     # Segunda-feira às 04:00 no horário de Brasília (07:00 UTC).
     - cron: "0 7 * * 1"
