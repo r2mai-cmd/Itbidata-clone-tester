@@ -144,10 +144,11 @@ def update_sp():
             # transacionais com data na primeira coluna e valor numérico na terceira.
             if len(cells) < COLS:
                 continue
-            if any(v is not None and str(v).strip() for v in cells[COLS:]):
-                raise RuntimeError(
-                    f"São Paulo/{sheet.title}: linha com mais de {COLS} colunas; revisar layout."
-                )
+            # A planilha oficial passou a carregar campos adicionais à direita.
+            # O layout consumido pelo site permanece nas 18 primeiras colunas:
+            # data estimada, data paga, valor, percentual, uso, endereço etc.
+            # Não rejeitar a linha por metadados/colunas novas anexadas ao final;
+            # preservar estritamente o contrato legado e descartar apenas a cauda.
             paid_date = as_date(cells[0])
             try:
                 amount = float(str(cells[2]).replace(",", "."))
