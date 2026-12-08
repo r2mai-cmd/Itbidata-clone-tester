@@ -134,12 +134,16 @@ def update_sp():
     output = []
     valid_dates = 0
     sheet_counts = {}
+    sheet_previews = {}
     for sheet in workbook.worksheets:
         count = 0
+        preview = []
         for values in sheet.iter_rows(values_only=True):
             cells = list(values)
             if not any(v is not None and str(v).strip() for v in cells):
                 continue
+            if len(preview) < 12:
+                preview.append([cell_text(v) for v in cells[:24]])
             # A planilha pode conter títulos e cabeçalhos; aceitar apenas linhas
             # transacionais com data na primeira coluna e valor numérico na terceira.
             if len(cells) < COLS:
@@ -163,8 +167,15 @@ def update_sp():
             if paid_date.year == 2026:
                 valid_dates += 1
         sheet_counts[sheet.title] = count
+        sheet_previews[sheet.title] = preview
     workbook.close()
     if len(output) < 1000 or valid_dates < 100:
+        print("Diagnóstico da planilha oficial de São Paulo:")
+        for title, preview in sheet_previews.items():
+            print(f"ABA {title!r}:")
+            for row in preview:
+                print(repr(row))
+        print(f"Contagem por aba: {sheet_counts}")
         raise RuntimeError(
             f"São Paulo: base insuficiente ({len(output)} registros; "
             f"{valid_dates} pagamentos em 2026); atualização recusada."
