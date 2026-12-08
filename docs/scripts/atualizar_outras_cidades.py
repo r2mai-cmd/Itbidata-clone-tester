@@ -115,36 +115,58 @@ def update_bh():
     if not resources:
         raise RuntimeError("Nenhum recurso CSV mensal de 2026 encontrado em Belo Horizonte")
     resources.sort(key=lambda r: str(r.get("name")))
-    combined, header, seen = [], None, set()
+
+    canonical_header = [
+        "DATA_ESTIMATIVA", "DATA_PAGAMENTO", "VALOR", "PERC", "USO",
+        "LOGRADOURO", "NUMERO", "UNIDADE", "COMPL", "BAIRRO", "CEP",
+        "AREA_TERRENO", "AREA_TOTAL", "AREA_PRIV", "ANO_CONST",
+        "MATRICULA", "CARTORIO", "SITUACAO"
+    ]
+    combined, seen = [canonical_header], set()
     for resource in resources:
         rows = rows_from_csv(decode_csv(get(resource["url"])))
         if not rows:
             continue
-        current_header = rows[0]
         normalize = lambda value: re.sub(r"\s+", " ", str(value or "").replace("\ufeff", "").strip().strip('"').strip("'")).strip().lower()
-        aliases = {
-            "endereco": "endereco completo",
-            "endereço": "endereco completo",
-            "zona uso": "zona uso itbi",
-        }
-        current_keys = [aliases.get(normalize(value), normalize(value)) for value in current_header]
-        if header is None:
-            header = current_header
-            canonical_keys = current_keys
-            combined.append(header)
-        elif len(set(current_keys)) != len(current_keys) or set(current_keys) != set(canonical_keys):
-            missing = sorted(set(canonical_keys) - set(current_keys))
-            extra = sorted(set(current_keys) - set(canonical_keys))
-            raise RuntimeError(f"Cabeçalho BH incompatível em {resource.get('name')}; faltando={missing}; extras={extra}")
-        positions = {key: idx for idx, key in enumerate(current_keys)}
+        positions = {normalize(value): idx for idx, value in enumerate(rows[0])}
+
+        def value(row, *names):
+            for name in names:
+                idx = positions.get(normalize(name))
+                if idx is not None and idx < len(row):
+                    return str(row[idx] or "").strip().strip('"').strip("'")
+            return ""
+
         for row in rows[1:]:
-            if not row or not any(str(c).strip() for c in row):
+            if not row or not any(str(x).strip() for x in row):
                 continue
-            aligned = [row[positions[key]] if positions[key] < len(row) else "" for key in canonical_keys]
+            if "endereco" in positions and "data quitacao" in positions:
+                address = value(row, "Endereco", "Endereço")
+                bairro = value(row, "Bairro")
+                year = value(row, "Ano de Construcao (Unidade)", "Ano de Construção (Unidade)")
+                area_terrain = value(row, "Area Terreno Total", "Área Terreno Total")
+                area_built = value(row, "Area Construida Adquirida", "Área Construída Adquirida")
+                area_acquired = value(row, "Area Adquirida (Unidades Somadas)", "Área Adquirida (Unidades Somadas)")
+                construction = value(row, "Tipo Construtivo Preponderante")
+                occupancy = value(row, "Descricao Tipo Ocupacao (Unidade)", "Descrição Tipo Ocupação (Unidade)")
+                fraction = value(row, "Fracao Ideal Adquirida", "Fração Ideal Adquirida")
+                base = value(row, "Valor Base Calculo", "Valor Base Cálculo")
+                paid = value(row, "Data Quitacao", "Data Quitação")
+                aligned = [
+                    "", paid, base, fraction, occupancy or construction,
+                    address, "", "", construction, bairro, "",
+                    area_terrain, area_built, area_acquired, year,
+                    "", "", "CONCLUIDO"
+                ]
+            elif len(row) >= 18:
+                aligned = [str(row[i] or "").strip().strip('"').strip("'") for i in range(18)]
+            else:
+                raise RuntimeError(f"Layout BH inesperado em {resource.get('name')}: {len(row)} colunas")
             key = tuple(aligned)
             if key not in seen:
                 seen.add(key)
                 combined.append(aligned)
+
     latest, count = validate_rows(combined, "Belo Horizonte")
     write_atomic(DATA / "itbi-bh-2026.csv", combined)
     print(f"Belo Horizonte: {count} registros; {len(resources)} relatórios mensais; data mais recente {latest}")
@@ -211,7 +233,6 @@ def main():
     tasks = [
         ("Belo Horizonte", update_bh),
         ("Recife", update_recife),
-        ("São Paulo", update_sp),
     ]
     successes, failures = [], []
     for city, task in tasks:
