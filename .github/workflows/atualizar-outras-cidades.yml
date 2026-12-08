@@ -1,5 +1,9 @@
 name: Atualizar dados de ITBI — outras cidades
 
+concurrency:
+  group: itbidata-atualizacao-bases
+  cancel-in-progress: false
+
 on:
   push:
     branches: [main]
