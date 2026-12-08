@@ -131,60 +131,94 @@ def update_poa():
 def update_sp():
     body = download(SP_URL)
     workbook = load_workbook(io.BytesIO(body), read_only=True, data_only=True)
+
+    # A planilha oficial atual passou a ter 24 colunas e mudou a ordem:
+    # data da transação = coluna J (índice 9), valor/base = coluna N (13).
+    # O CSV do site mantém o contrato legado de 18 colunas.
+    usage_names = {}
+    if "Tabela de USOS" in workbook.sheetnames:
+        for row in workbook["Tabela de USOS"].iter_rows(min_row=2, values_only=True):
+            if len(row) >= 2 and row[0] is not None:
+                usage_names[str(row[0]).strip().rstrip(".0")] = cell_text(row[1])
+
     output = []
     valid_dates = 0
     sheet_counts = {}
-    sheet_previews = {}
+    latest_date = None
+
     for sheet in workbook.worksheets:
+        if sheet.title in ("LEGENDA", "EXPLICAÇÕES", "Tabela de USOS", "Tabela de PADRÕES"):
+            continue
         count = 0
-        preview = []
         for values in sheet.iter_rows(values_only=True):
             cells = list(values)
-            if not any(v is not None and str(v).strip() for v in cells):
+            if len(cells) < 24:
                 continue
-            if len(preview) < 12:
-                preview.append([cell_text(v) for v in cells[:24]])
-            # A planilha pode conter títulos e cabeçalhos; aceitar apenas linhas
-            # transacionais com data na primeira coluna e valor numérico na terceira.
-            if len(cells) < COLS:
+
+            transaction_date = as_date(cells[9])
+            if transaction_date is None or transaction_date.year not in (2025, 2026):
                 continue
-            # A planilha oficial passou a carregar campos adicionais à direita.
-            # O layout consumido pelo site permanece nas 18 primeiras colunas:
-            # data estimada, data paga, valor, percentual, uso, endereço etc.
-            # Não rejeitar a linha por metadados/colunas novas anexadas ao final;
-            # preservar estritamente o contrato legado e descartar apenas a cauda.
-            paid_date = as_date(cells[0])
+
             try:
-                amount = float(str(cells[2]).replace(",", "."))
+                base_amount = float(str(cells[13]).replace(",", "."))
             except (TypeError, ValueError):
                 continue
-            if paid_date is None or amount <= 0:
+            if base_amount <= 0:
                 continue
-            if paid_date.year not in (2025, 2026):
-                continue
-            output.append([cell_text(v) for v in cells[:COLS]])
+
+            # Contrato CSV do site:
+            # data estimativa; data pagamento; base; percentual; uso;
+            # logradouro; número; unidade; complemento; bairro; CEP;
+            # área terreno; área construída; área privativa; ano;
+            # matrícula; cartório; natureza.
+            usage_code = cell_text(cells[23]).strip()
+            usage = usage_names.get(usage_code.rstrip(".0"), usage_code)
+            row = [
+                transaction_date.strftime("%d/%m/%Y"),       # data estimativa
+                transaction_date.strftime("%d/%m/%Y"),       # data pagamento/transação
+                cell_text(cells[13]),                         # base de cálculo adotada
+                cell_text(cells[11]),                         # proporção transmitida
+                usage,                                        # uso IPTU
+                cell_text(cells[1]),                          # logradouro
+                cell_text(cells[2]),                          # número
+                "",                                           # unidade não fornecida
+                cell_text(cells[3]),                          # complemento
+                cell_text(cells[4]),                          # bairro
+                cell_text(cells[6]),                          # CEP
+                cell_text(cells[19]),                         # área do terreno
+                cell_text(cells[22]),                         # área construída
+                cell_text(cells[22]),                         # área privativa indisponível separadamente
+                "",                                           # ano de construção não fornecido
+                cell_text(cells[17]),                         # matrícula
+                cell_text(cells[16]),                         # cartório
+                cell_text(cells[7]),                          # natureza da transação
+            ]
+            output.append(row)
             count += 1
-            if paid_date.year == 2026:
+            if transaction_date.year == 2026:
                 valid_dates += 1
+                if latest_date is None or transaction_date > latest_date:
+                    latest_date = transaction_date
         sheet_counts[sheet.title] = count
-        sheet_previews[sheet.title] = preview
+
     workbook.close()
     if len(output) < 1000 or valid_dates < 100:
-        print("Diagnóstico da planilha oficial de São Paulo:")
-        for title, preview in sheet_previews.items():
-            print(f"ABA {title!r}:")
-            for row in preview:
-                print(repr(row))
-        print(f"Contagem por aba: {sheet_counts}")
         raise RuntimeError(
             f"São Paulo: base insuficiente ({len(output)} registros; "
-            f"{valid_dates} pagamentos em 2026); atualização recusada."
+            f"{valid_dates} transações em 2026); atualização recusada."
         )
+    if latest_date is None or latest_date.month < 9:
+        raise RuntimeError(
+            f"São Paulo: data máxima encontrada ({latest_date}) não supera agosto; "
+            "atualização recusada para evitar publicar base antiga."
+        )
+
     target = DATA / "itbi-sp-2026.csv"
     write_csv(target, output)
     print(
         f"São Paulo: {len(output):,} linhas importadas; "
-        f"{valid_dates:,} pagamentos em 2026; abas: {sheet_counts}"
+        f"{valid_dates:,} transações em 2026; última data: {latest_date:%d/%m/%Y}; "
+        f"abas: {sheet_counts}"
     )
 
 
