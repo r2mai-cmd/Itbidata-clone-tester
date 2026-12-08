@@ -84,3 +84,11 @@ jobs:
             git commit -m "Atualiza bases oficiais de ITBI"
             git push
           fi
+
+      # A importação de SP pode falhar sem impedir a publicação de POA,
+      # mas o workflow nunca deve terminar verde escondendo essa falha.
+      - name: Sinalizar falha na atualização de São Paulo
+        if: steps.atualizar_sp.outcome != 'success'
+        run: |
+          echo "ERRO: São Paulo não foi atualizado; a base anterior foi preservada." >> "$GITHUB_STEP_SUMMARY"
+          exit 1
