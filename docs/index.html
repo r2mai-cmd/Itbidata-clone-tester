@@ -1627,7 +1627,7 @@ html, body {
       baixarCsv: function (ano) {
         var arquivoLocal = this.arquivoLocalPorAno[ano];
         if (!arquivoLocal) return Promise.resolve("");
-        return fetch(arquivoLocal).then(function (resp) {
+        return fetch(arquivoLocal + "?v=20261208-recife-layout-22col", { cache: "no-store" }).then(function (resp) {
           if (!resp.ok) throw new Error("HTTP " + resp.status + " (arquivo local " + arquivoLocal + ")");
           return resp.text();
         });
@@ -1641,13 +1641,42 @@ html, body {
           if (!linha.trim()) continue;
           try {
             var campos = parseLinhaCsv(linha);
-            var reg = converterRegistroPoa(campos, ano);
-            if (reg) {
-              reg.cidadeNome = "Recife";
-              reg.estadoSigla = "PE";
-              registros.push(reg);
+            var reg;
+            // Recife 2026 usa um layout próprio de 22 colunas; os anos anteriores
+            // continuam no layout legado de 18 colunas.
+            if (campos.length >= 22) {
+              function c(n) {
+                var v = campos[n];
+                if (v === undefined || v === null) return null;
+                v = String(v).trim().replace(/^['"]+|['"]+$/g, "");
+                return v === "" ? null : v;
+              }
+              function num(n) {
+                var v = c(n);
+                return v === null ? null : parseNumeroGenerico(v);
+              }
+              var dataPagamento = parseDataGenerica(c(14));
+              reg = {
+                cidadeNome: "Recife", estadoSigla: "PE", ano: ano,
+                dataEstimativa: null, dataPagamento: dataPagamento, dataReferencia: dataPagamento,
+                baseCalculo: num(3), percTransmitido: null,
+                finalidadeConstrucao: c(12) || c(16),
+                logradouro: c(0), numeroEndereco: c(1), numeroUnidade: null,
+                complementoEndereco: c(2), bairro: c(4), cep: null,
+                areaTotalTerreno: num(8), areaConstrTotal: num(9), areaConstrPrivativa: num(9),
+                anoConstrucao: c(7) ? parseInt(c(7), 10) : null,
+                numeroMatricula: c(18), numeroZona: null, situacao: c(15),
+                tipoImovel: c(16), tipoOcupacao: c(13), valorFinanciado: num(17)
+              };
+            } else {
+              reg = converterRegistroPoa(campos, ano);
+              if (reg) { reg.cidadeNome = "Recife"; reg.estadoSigla = "PE"; }
             }
+            if (reg && reg.dataReferencia && reg.logradouro) registros.push(reg);
           } catch (e) {}
+        }
+        if (ano === 2026 && registros.length === 0) {
+          throw new Error("O CSV de Recife 2026 foi carregado, mas nenhum registro pôde ser interpretado. Verifique o layout do arquivo.");
         }
         return registros;
       }
