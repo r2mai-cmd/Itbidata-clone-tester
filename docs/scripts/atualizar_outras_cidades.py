@@ -140,8 +140,12 @@ def update_bh():
         for row in rows[1:]:
             if not row or not any(str(x).strip() for x in row):
                 continue
-            if "endereco" in positions and "data quitacao" in positions:
-                address = value(row, "Endereco", "Endereço")
+            # A PBH passou a publicar "Endereco Completo" em alguns meses,
+            # mantendo as demais 14 colunas do novo layout. Aceitar ambos os
+            # nomes evita rejeitar o mês inteiro por essa variação de cabeçalho.
+            has_address = any(name in ("endereco", "endereco completo") for name in positions)
+            if has_address and "data quitacao" in positions:
+                address = value(row, "Endereco Completo", "Endereço Completo", "Endereco", "Endereço")
                 bairro = value(row, "Bairro")
                 year = value(row, "Ano de Construcao (Unidade)", "Ano de Construção (Unidade)")
                 area_terrain = value(row, "Area Terreno Total", "Área Terreno Total")
