@@ -1,4 +1,5 @@
 name: Inspecionar novas fontes de ITBI
+# Execução manual para diagnóstico em 08/12/2026.
 
 on:
   push:
