@@ -1497,7 +1497,7 @@ html, body {
             // Desde 2026 a prefeitura acrescentou numero_guia como primeira coluna.
             // O restante mantém o layout de 18 campos usado pelo conversor do site.
             if (campos.length === 19) campos.shift();
-            var reg = converterRegistroBh(campos, ano);
+            var reg = converterRegistroPoa(campos, ano);
             if (reg) registros.push(corrigirValorPoaConhecido(reg));
           } catch (e) { /* ignora linha malformada */ }
         }
@@ -1600,7 +1600,7 @@ html, body {
           if (!linha.trim()) continue;
           try {
             var campos = parseLinhaCsv(linha);
-            var reg = converterRegistroPoa(campos, ano);
+            var reg = converterRegistroBh(campos, ano);
             if (reg) {
               reg.cidadeNome = "Belo Horizonte";
               reg.estadoSigla = "MG";
