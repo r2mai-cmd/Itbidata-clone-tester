@@ -819,6 +819,39 @@ html, body {
   .resultado-preco { font-size: .9rem; }
 }
 
+
+/* Menu superior: garante acesso aos artigos em telas de celular e tablets */
+@media (max-width: 900px) {
+  .barra-marca {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    row-gap: 8px !important;
+  }
+  .barra-marca > .link-marca {
+    flex: 1 1 auto !important;
+  }
+  .barra-marca > .menu-nav {
+    display: flex !important;
+    order: 2 !important;
+    flex: 0 0 100% !important;
+    width: 100% !important;
+    min-width: 100% !important;
+    justify-content: center !important;
+    flex-wrap: nowrap !important;
+    margin: 4px 0 0 !important;
+    gap: 8px !important;
+  }
+  .barra-marca > .menu-nav > a[href="artigos.html"] {
+    display: inline-flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+  }
+  .barra-marca > .menu-nav > .btn-nav {
+    font-size: 0.78rem !important;
+    padding: 7px 12px !important;
+  }
+}
 </style>
 <link rel="canonical" href="https://itbidata.com.br/">
 </head>
