@@ -1,0 +1,90 @@
+name: Inspecionar novas fontes de ITBI
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/inspecionar-fontes-itbi.yml"
+  workflow_dispatch:
+
+jobs:
+  inspecionar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Preparar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar leitor XLSX
+        run: pip install openpyxl
+
+      - name: Baixar arquivos oficiais para inspeção (sem alterar o site)
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/itbi-fontes
+          curl -fL --retry 3 -o /tmp/itbi-fontes/bh-2026-07.csv "https://ckan.pbh.gov.br/dataset/0e13bf71-5355-47ce-8607-966413b08c0a/resource/39f518a9-c027-41af-868d-0befa2d8f783/download/pda_itbi_relatorio_202607.csv"
+          curl -fL --retry 3 -o /tmp/itbi-fontes/bh-2026-08.csv "https://ckan.pbh.gov.br/dataset/0e13bf71-5355-47ce-8607-966413b08c0a/resource/17dc691a-fcc8-4932-aadb-cf02bd2f52bb/download/pda_itbi_relatorio_202608.csv"
+          curl -fL --retry 3 -o /tmp/itbi-fontes/bh-2026-09.csv "https://ckan.pbh.gov.br/dataset/0e13bf71-5355-47ce-8607-966413b08c0a/resource/255cd101-66ac-4a76-9a4c-793719d88c21/download/pda_itbi_relatorio_202609.csv"
+          curl -fL --retry 3 -o /tmp/itbi-fontes/bh-2026-10.csv "https://ckan.pbh.gov.br/dataset/0e13bf71-5355-47ce-8607-966413b08c0a/resource/bf68b894-7144-440b-a6c8-1a39a3fc9042/download/pda_itbi_relatorio_202610.csv"
+          curl -fL --retry 3 -o /tmp/itbi-fontes/recife-2026.csv "https://dados.recife.pe.gov.br/dataset/ae32808e-ab98-4fe4-bacf-a72b2ac14551/resource/fc95e204-a121-4b7a-94b2-e4420539c0d1/download/itbi_2026.csv"
+          curl -fL --retry 3 -o /tmp/itbi-fontes/sp-2026.xlsx "https://prefeitura.sp.gov.br/cidade/secretarias/upload/fazenda/arquivos/itbi/GUIAS%20DE%20ITBI%20PAGAS%20%2826112026%29.xlsx"
+          curl -fL --retry 3 -o /tmp/itbi-fontes/fortaleza.csv "https://dados.fortaleza.ce.gov.br/dataset/32608ed2-e4ad-4cd2-b7bc-deea35dd189f/resource/46324d49-9809-4d32-8e5c-b4b570f067ce/download/dados_abertos_itbi_transacoes_imobiliarias.csv"
+
+      - name: Inspecionar cabeçalhos, formatos e datas
+        run: |
+          python - <<'PY'
+          import csv, glob, os
+          from datetime import datetime
+          from openpyxl import load_workbook
+
+          root = "/tmp/itbi-fontes"
+
+          def inspect_csv(path):
+              print("\\n=== CSV:", os.path.basename(path), "===")
+              print("bytes:", os.path.getsize(path))
+              with open(path, "r", encoding="utf-8-sig", errors="replace", newline="") as f:
+                  sample = f.read(12000)
+                  try:
+                      dialect = csv.Sniffer().sniff(sample, delimiters=";,\\t|")
+                      delimiter = dialect.delimiter
+                  except Exception:
+                      delimiter = ";"
+                  f.seek(0)
+                  reader = csv.reader(f, delimiter=delimiter)
+                  rows = []
+                  count = 0
+                  first = []
+                  last = []
+                  for row in reader:
+                      count += 1
+                      if len(first) < 3:
+                          first.append(row)
+                      last.append(row)
+                      if len(last) > 3:
+                          last.pop(0)
+              print("delimiter:", repr(delimiter), "rows:", count)
+              print("first rows:")
+              for row in first:
+                  print(row[:30])
+              print("last rows:")
+              for row in last:
+                  print(row[:30])
+
+          for path in sorted(glob.glob(root + "/*.csv")):
+              inspect_csv(path)
+
+          path = root + "/sp-2026.xlsx"
+          print("\\n=== XLSX: sp-2026.xlsx ===")
+          print("bytes:", os.path.getsize(path))
+          wb = load_workbook(path, read_only=True, data_only=True)
+          print("sheets:", wb.sheetnames)
+          for ws in wb.worksheets:
+              print("\\nSHEET:", ws.title, "dimensions:", ws.max_row, ws.max_column)
+              for row in ws.iter_rows(min_row=1, max_row=min(ws.max_row, 4), values_only=True):
+                  print(row[:30])
+              for row in ws.iter_rows(min_row=max(1, ws.max_row-1), max_row=ws.max_row, values_only=True):
+                  print("LAST:", row[:30])
+          PY
