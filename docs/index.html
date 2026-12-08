@@ -1236,6 +1236,64 @@ html, body {
     };
   }
 
+
+  // Belo Horizonte: a base 2026 passou a trazer o endereço completo em uma
+  // única coluna e números no padrão brasileiro. Os anos anteriores mantêm
+  // o layout tabular de 18 campos usado também por São Paulo.
+  function converterRegistroBh(campos, anoPedido) {
+    function c(i) {
+      var v = campos[i];
+      if (v === undefined || v === null) return null;
+      v = String(v).trim().replace(/^['"]+|['"]+$/g, "");
+      return v === "" ? null : v;
+    }
+    function num(i) {
+      var v = c(i);
+      return v === null ? null : parseNumeroGenerico(v);
+    }
+
+    var enderecoCompleto = c(5);
+    var layoutNovo = !!(enderecoCompleto && enderecoCompleto.indexOf(" - ") !== -1 && c(9));
+    if (!layoutNovo) {
+      var legado = converterRegistroSp(campos, anoPedido);
+      if (legado) {
+        legado.cidadeNome = "Belo Horizonte";
+        legado.estadoSigla = "MG";
+      }
+      return legado;
+    }
+
+    var dataEstimativa = parseDataGenerica(c(0));
+    var dataPagamento = parseDataGenerica(c(1));
+    var perc = num(3);
+    if (perc !== null && perc > 100) perc = perc / 100;
+
+    return {
+      cidadeNome: "Belo Horizonte",
+      estadoSigla: "MG",
+      ano: anoPedido,
+      dataEstimativa: dataEstimativa,
+      dataPagamento: dataPagamento,
+      dataReferencia: dataPagamento || dataEstimativa,
+      baseCalculo: num(2),
+      percTransmitido: perc,
+      finalidadeConstrucao: c(4),
+      logradouro: enderecoCompleto,
+      numeroEndereco: null,
+      numeroUnidade: null,
+      complementoEndereco: null,
+      bairro: c(9),
+      cep: null,
+      areaTotalTerreno: num(11),
+      areaConstrTotal: num(12),
+      areaConstrPrivativa: num(13),
+      anoConstrucao: c(14) ? parseInt(c(14), 10) : null,
+      numeroMatricula: c(15),
+      numeroZona: c(16),
+      situacao: c(17)
+    };
+  }
+
   function parseDataFortaleza(texto) {
     if (!texto) return null;
     texto = String(texto).trim();
@@ -1439,7 +1497,7 @@ html, body {
             // Desde 2026 a prefeitura acrescentou numero_guia como primeira coluna.
             // O restante mantém o layout de 18 campos usado pelo conversor do site.
             if (campos.length === 19) campos.shift();
-            var reg = converterRegistroPoa(campos, ano);
+            var reg = converterRegistroBh(campos, ano);
             if (reg) registros.push(corrigirValorPoaConhecido(reg));
           } catch (e) { /* ignora linha malformada */ }
         }
