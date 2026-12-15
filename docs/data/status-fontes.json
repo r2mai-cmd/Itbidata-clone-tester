@@ -1,0 +1,292 @@
+{
+  "checked_at_utc": "2026-12-15T04:38:03+00:00",
+  "purpose": "Monitoramento de metadados oficiais. Nenhum CSV publicado pelo site é alterado por esta rotina.",
+  "sources": {
+    "porto-alegre": {
+      "name": "Porto Alegre",
+      "portal": "https://dadosabertos.poa.br/dataset/itbi",
+      "dataset_id": "dd8ee5be-06f4-4107-a3bf-5e15aebba6c1",
+      "dataset_title": "ITBI",
+      "metadata_created": "2025-11-21T18:59:09.591322",
+      "metadata_modified": "2026-12-06T05:05:57.407842",
+      "resources_count": 8,
+      "resources": [
+        {
+          "id": "b4cf6e78-6cb9-41f7-8ef7-57dc67feda0c",
+          "name": "ITBI 2026",
+          "format": "ZIP",
+          "last_modified": "2026-12-06T05:05:57.381484",
+          "created": "2026-05-13T19:30:31.424922",
+          "metadata_modified": null,
+          "size": 2005990,
+          "url": "https://dadosabertos.poa.br/dataset/dd8ee5be-06f4-4107-a3bf-5e15aebba6c1/resource/b4cf6e78-6cb9-41f7-8ef7-57dc67feda0c/download/itbi-2026.zip"
+        },
+        {
+          "id": "e46f56f3-ac8a-4513-b155-5d3038a275b2",
+          "name": "ITBI 2025",
+          "format": "ZIP",
+          "last_modified": "2026-12-06T05:05:55.966155",
+          "created": "2025-11-21T19:23:33.323702",
+          "metadata_modified": null,
+          "size": 2189240,
+          "url": "https://dadosabertos.poa.br/dataset/dd8ee5be-06f4-4107-a3bf-5e15aebba6c1/resource/e46f56f3-ac8a-4513-b155-5d3038a275b2/download/itbi-2025.zip"
+        },
+        {
+          "id": "4947bed6-6be6-40e6-a120-42957e745da5",
+          "name": "ITBI 2024",
+          "format": "ZIP",
+          "last_modified": "2026-12-06T05:05:54.515811",
+          "created": "2025-11-21T19:22:31.643866",
+          "metadata_modified": null,
+          "size": 1979074,
+          "url": "https://dadosabertos.poa.br/dataset/dd8ee5be-06f4-4107-a3bf-5e15aebba6c1/resource/4947bed6-6be6-40e6-a120-42957e745da5/download/itbi-2024.zip"
+        },
+        {
+          "id": "2a4b0aee-7126-4323-936d-5f82fd04aeef",
+          "name": "ITBI 2023",
+          "format": "ZIP",
+          "last_modified": "2026-12-06T05:05:53.106582",
+          "created": "2025-11-21T19:21:43.472503",
+          "metadata_modified": null,
+          "size": 2036473,
+          "url": "https://dadosabertos.poa.br/dataset/dd8ee5be-06f4-4107-a3bf-5e15aebba6c1/resource/2a4b0aee-7126-4323-936d-5f82fd04aeef/download/itbi-2023.zip"
+        },
+        {
+          "id": "102520c0-3edc-4f85-947f-6a98b96ed160",
+          "name": "ITBI 2022",
+          "format": "ZIP",
+          "last_modified": "2026-12-06T05:05:51.442394",
+          "created": "2025-11-21T19:18:29.027975",
+          "metadata_modified": null,
+          "size": 2083369,
+          "url": "https://dadosabertos.poa.br/dataset/dd8ee5be-06f4-4107-a3bf-5e15aebba6c1/resource/102520c0-3edc-4f85-947f-6a98b96ed160/download/itbi-2022.zip"
+        },
+        {
+          "id": "150848b4-0d01-4ffb-96e0-f5f2a276f5ef",
+          "name": "ITBI 2021",
+          "format": "ZIP",
+          "last_modified": "2026-12-06T05:05:49.851737",
+          "created": "2025-11-21T19:17:37.735968",
+          "metadata_modified": null,
+          "size": 1993625,
+          "url": "https://dadosabertos.poa.br/dataset/dd8ee5be-06f4-4107-a3bf-5e15aebba6c1/resource/150848b4-0d01-4ffb-96e0-f5f2a276f5ef/download/itbi-2021.zip"
+        },
+        {
+          "id": "60256fcf-9ae6-4adf-b0b4-b6b45fb4b34b",
+          "name": "ITBI 2020",
+          "format": "ZIP",
+          "last_modified": "2026-12-06T05:05:47.489255",
+          "created": "2025-11-21T19:08:41.786082",
+          "metadata_modified": null,
+          "size": 1565732,
+          "url": "https://dadosabertos.poa.br/dataset/dd8ee5be-06f4-4107-a3bf-5e15aebba6c1/resource/60256fcf-9ae6-4adf-b0b4-b6b45fb4b34b/download/itbi-2020.zip"
+        },
+        {
+          "id": "b0fe9643-82bb-4b91-be26-b6292b7aeac7",
+          "name": "Dicionário de Dados",
+          "format": "PDF",
+          "last_modified": "2026-12-06T05:05:44.803428",
+          "created": "2025-11-21T18:59:38.546881",
+          "metadata_modified": null,
+          "size": 368786,
+          "url": "https://dadosabertos.poa.br/dataset/dd8ee5be-06f4-4107-a3bf-5e15aebba6c1/resource/b0fe9643-82bb-4b91-be26-b6292b7aeac7/download/dicionario-de-dados.pdf"
+        }
+      ],
+      "status": "ok"
+    },
+    "belo-horizonte": {
+      "name": "Belo Horizonte",
+      "portal": "https://dados.pbh.gov.br/dataset/itbi-relatorios",
+      "status": "error",
+      "error": "HTTPError: HTTP Error 502: Bad Gateway"
+    },
+    "fortaleza": {
+      "name": "Fortaleza",
+      "portal": "https://dados.fortaleza.ce.gov.br/dataset/dados_abertos_itbi_transacoes_imobiliarias",
+      "dataset_id": "32608ed2-e4ad-4cd2-b7bc-deea35dd189f",
+      "dataset_title": "Imposto sobre Transmissão de Bens Imóveis (ITBI)",
+      "metadata_created": "2024-02-15T19:26:54.162306",
+      "metadata_modified": "2026-10-26T10:23:14.632323",
+      "resources_count": 1,
+      "resources": [
+        {
+          "id": "46324d49-9809-4d32-8e5c-b4b570f067ce",
+          "name": "Imposto sobre Transmissão de Bens Imóveis (ITBI)",
+          "format": "CSV",
+          "last_modified": "2026-10-19T17:24:10.072861",
+          "created": "2024-02-15T19:27:29.727954",
+          "metadata_modified": "2026-10-19T17:24:10.116766",
+          "size": 41851304,
+          "url": "https://dados.fortaleza.ce.gov.br/dataset/32608ed2-e4ad-4cd2-b7bc-deea35dd189f/resource/46324d49-9809-4d32-8e5c-b4b570f067ce/download/dados_abertos_itbi_transacoes_imobiliarias.csv"
+        }
+      ],
+      "status": "ok"
+    },
+    "recife": {
+      "name": "Recife",
+      "portal": "https://dados.recife.pe.gov.br/dataset/imposto-sobre-transmissao-de-bens-imoveis-itbi",
+      "dataset_id": "ae32808e-ab98-4fe4-bacf-a72b2ac14551",
+      "dataset_title": "Imposto sobre Transmissão de Bens Imóveis (ITBI)",
+      "metadata_created": "2026-02-27T12:22:30.856240",
+      "metadata_modified": "2026-12-03T02:06:21.140519",
+      "resources_count": 13,
+      "resources": [
+        {
+          "id": "fc95e204-a121-4b7a-94b2-e4420539c0d1",
+          "name": "ITBI 2026 - Imposto sobre a Transmissão de Bens Imóveis",
+          "format": "CSV",
+          "last_modified": "2026-12-03T02:06:21.050430",
+          "created": "2026-03-04T12:18:25.340648",
+          "metadata_modified": "2026-12-03T02:06:21.153607",
+          "size": 3581364,
+          "url": "https://dados.recife.pe.gov.br:443/dataset/ae32808e-ab98-4fe4-bacf-a72b2ac14551/resource/fc95e204-a121-4b7a-94b2-e4420539c0d1/download/itbi_2026.csv"
+        },
+        {
+          "id": "87caf0ce-5f05-4952-abe5-83fa46eece4c",
+          "name": "ITBI 2015 - Imposto sobre a Transmissão de Bens Imóveis",
+          "format": "CSV",
+          "last_modified": "2026-03-02T15:16:34.573192",
+          "created": "2026-03-02T15:16:34.623560",
+          "metadata_modified": "2026-03-02T15:16:34.598977",
+          "size": 3020565,
+          "url": "https://dados.recife.pe.gov.br:443/dataset/ae32808e-ab98-4fe4-bacf-a72b2ac14551/resource/87caf0ce-5f05-4952-abe5-83fa46eece4c/download/itbi-2015-imposto-sobre-a-transmissao-de-bens-imoveis.csv"
+        },
+        {
+          "id": "210db9b0-4ea5-49cb-8084-135ebfca848d",
+          "name": "ITBI 2016 - Imposto sobre a Transmissão de Bens Imóveis",
+          "format": "CSV",
+          "last_modified": "2026-03-02T15:16:17.773549",
+          "created": "2026-03-02T15:16:17.827440",
+          "metadata_modified": "2026-03-02T15:16:34.598816",
+          "size": 3108463,
+          "url": "https://dados.recife.pe.gov.br:443/dataset/ae32808e-ab98-4fe4-bacf-a72b2ac14551/resource/210db9b0-4ea5-49cb-8084-135ebfca848d/download/itbi-2016-imposto-sobre-a-transmissao-de-bens-imoveis.csv"
+        },
+        {
+          "id": "53617998-09e8-420c-9399-75d859c8528e",
+          "name": "ITBI 2017 - Imposto sobre a Transmissão de Bens Imóveis",
+          "format": "CSV",
+          "last_modified": "2026-03-02T15:15:53.963001",
+          "created": "2026-03-02T15:15:54.014300",
+          "metadata_modified": "2026-03-02T15:16:17.800823",
+          "size": 2599846,
+          "url": "https://dados.recife.pe.gov.br:443/dataset/ae32808e-ab98-4fe4-bacf-a72b2ac14551/resource/53617998-09e8-420c-9399-75d859c8528e/download/itbi-2017-imposto-sobre-a-transmissao-de-bens-imoveis.csv"
+        },
+        {
+          "id": "ae29c630-77b8-4109-8e1b-02292069f4d5",
+          "name": "ITBI 2018 - Imposto sobre a Transmissão de Bens Imóveis",
+          "format": "CSV",
+          "last_modified": "2026-03-02T15:15:37.514613",
+          "created": "2026-03-02T15:15:37.559856",
+          "metadata_modified": "2026-03-02T15:15:53.987314",
+          "size": 3035609,
+          "url": "https://dados.recife.pe.gov.br:443/dataset/ae32808e-ab98-4fe4-bacf-a72b2ac14551/resource/ae29c630-77b8-4109-8e1b-02292069f4d5/download/itbi-2018-imposto-sobre-a-transmissao-de-bens-imoveis.csv"
+        },
+        {
+          "id": "6a8a8f7e-8d3d-4729-aaf9-fcc43ae2827a",
+          "name": "ITBI 2019 - Imposto sobre a Transmissão de Bens Imóveis",
+          "format": "CSV",
+          "last_modified": "2026-03-02T15:15:11.716439",
+          "created": "2026-03-02T15:15:11.763955",
+          "metadata_modified": "2026-03-02T15:15:37.537709",
+          "size": 3304037,
+          "url": "https://dados.recife.pe.gov.br:443/dataset/ae32808e-ab98-4fe4-bacf-a72b2ac14551/resource/6a8a8f7e-8d3d-4729-aaf9-fcc43ae2827a/download/itbi-2019-imposto-sobre-a-transmissao-de-bens-imoveis.csv"
+        },
+        {
+          "id": "6f79d820-b764-4cde-939f-83d80e728c53",
+          "name": "ITBI 2020 - Imposto sobre a Transmissão de Bens Imóveis",
+          "format": "CSV",
+          "last_modified": "2026-03-02T15:14:56.073399",
+          "created": "2026-03-02T15:14:56.131388",
+          "metadata_modified": "2026-03-02T15:15:11.739314",
+          "size": 2866332,
+          "url": "https://dados.recife.pe.gov.br:443/dataset/ae32808e-ab98-4fe4-bacf-a72b2ac14551/resource/6f79d820-b764-4cde-939f-83d80e728c53/download/itbi-2020-imposto-sobre-a-transmissao-de-bens-imoveis.csv"
+        },
+        {
+          "id": "f3a083a1-aa48-416d-b3aa-c022192219e6",
+          "name": "ITBI 2021 - Imposto sobre a Transmissão de Bens Imóveis",
+          "format": "CSV",
+          "last_modified": "2026-03-02T15:14:28.589594",
+          "created": "2026-03-02T15:14:28.662131",
+          "metadata_modified": "2026-03-02T15:14:56.107189",
+          "size": 3637852,
+          "url": "https://dados.recife.pe.gov.br:443/dataset/ae32808e-ab98-4fe4-bacf-a72b2ac14551/resource/f3a083a1-aa48-416d-b3aa-c022192219e6/download/itbi-2021-imposto-sobre-a-transmissao-de-bens-imoveis.csv"
+        },
+        {
+          "id": "5226cf6f-ed06-4956-b133-a0c788a5d494",
+          "name": "ITBI 2022 - Imposto sobre a Transmissão de Bens Imóveis",
+          "format": "CSV",
+          "last_modified": "2026-03-02T15:14:17.013807",
+          "created": "2026-03-02T15:14:17.087217",
+          "metadata_modified": "2026-03-02T15:14:28.625445",
+          "size": 3855383,
+          "url": "https://dados.recife.pe.gov.br:443/dataset/ae32808e-ab98-4fe4-bacf-a72b2ac14551/resource/5226cf6f-ed06-4956-b133-a0c788a5d494/download/itbi-2022-imposto-sobre-a-transmissao-de-bens-imoveis.csv"
+        },
+        {
+          "id": "47dfea23-81ec-455e-83a0-3e451e5b5ca6",
+          "name": "ITBI 2023 - Imposto sobre a Transmissão de Bens Imóveis",
+          "format": "CSV",
+          "last_modified": "2026-03-02T15:14:12.965386",
+          "created": "2026-03-02T15:14:13.035415",
+          "metadata_modified": "2026-03-02T15:14:17.050182",
+          "size": 3298079,
+          "url": "https://dados.recife.pe.gov.br:443/dataset/ae32808e-ab98-4fe4-bacf-a72b2ac14551/resource/47dfea23-81ec-455e-83a0-3e451e5b5ca6/download/itbi-2023-imposto-sobre-a-transmissao-de-bens-imoveis.csv"
+        },
+        {
+          "id": "756d9a7e-33aa-4fdd-a541-0f5dc97c7502",
+          "name": "ITBI 2024 - Imposto sobre a Transmissão de Bens Imóveis",
+          "format": "CSV",
+          "last_modified": "2026-03-02T15:13:51.830944",
+          "created": "2026-03-02T15:13:51.886093",
+          "metadata_modified": "2026-03-02T15:14:12.990032",
+          "size": 3941355,
+          "url": "https://dados.recife.pe.gov.br:443/dataset/ae32808e-ab98-4fe4-bacf-a72b2ac14551/resource/756d9a7e-33aa-4fdd-a541-0f5dc97c7502/download/itbi-2024-imposto-sobre-a-transmissao-de-bens-imoveis.csv"
+        },
+        {
+          "id": "1d705d4a-f67a-4914-971f-01f9b1685d1b",
+          "name": "ITBI 2025 - Imposto sobre a Transmissão de Bens Imóveis",
+          "format": "CSV",
+          "last_modified": "2026-03-02T15:13:47.973430",
+          "created": "2026-03-02T15:13:48.030485",
+          "metadata_modified": "2026-03-02T15:13:51.851049",
+          "size": 4157286,
+          "url": "https://dados.recife.pe.gov.br:443/dataset/ae32808e-ab98-4fe4-bacf-a72b2ac14551/resource/1d705d4a-f67a-4914-971f-01f9b1685d1b/download/itbi-2025-imposto-sobre-a-transmissao-de-bens-imoveis.csv"
+        },
+        {
+          "id": "e829c92b-a1b1-47f9-af69-91f584bdc98f",
+          "name": "Dicionário de dados - ITBI",
+          "format": "JSON",
+          "last_modified": "2026-03-02T15:13:26.979595",
+          "created": "2026-03-02T15:13:27.109617",
+          "metadata_modified": "2026-03-02T15:13:47.990051",
+          "size": 5284,
+          "url": "https://dados.recife.pe.gov.br:443/dataset/ae32808e-ab98-4fe4-bacf-a72b2ac14551/resource/e829c92b-a1b1-47f9-af69-91f584bdc98f/download/dicionario-de-dados-itbi.json"
+        }
+      ],
+      "status": "ok"
+    },
+    "sao-paulo": {
+      "name": "São Paulo",
+      "portal": "https://prefeitura.sp.gov.br/fazenda/w/acesso_a_informacao/31501",
+      "year_2026_files": [
+        {
+          "label": "Arquivo 2026",
+          "url": "https://prefeitura.sp.gov.br/cidade/secretarias/upload/fazenda/arquivos/itbi/GUIAS%20DE%20ITBI%20PAGAS%20%2826112026%29.xlsx"
+        },
+        {
+          "label": "Arquivo 2026",
+          "url": "https://prefeitura.sp.gov.br/cidade/secretarias/upload/fazenda/arquivos/itbi/GUIAS%20DE%20ITBI%20PAGAS%20%2826112026%29%20ODS.ods"
+        },
+        {
+          "label": "Arquivo 2026",
+          "url": "https://prefeitura.sp.gov.br/cidade/secretarias/upload/fazenda/arquivos/itbi/GUIAS DE ITBI PAGAS %2828012026%29 XLS.xlsx"
+        },
+        {
+          "label": "Arquivo 2026",
+          "url": "https://prefeitura.sp.gov.br/cidade/secretarias/upload/fazenda/arquivos/itbi/GUIAS DE ITBI PAGAS %2828012026%29 ODS.ods"
+        }
+      ],
+      "status": "ok",
+      "note": null
+    }
+  }
+}
