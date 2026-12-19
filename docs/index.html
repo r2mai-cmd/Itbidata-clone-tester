@@ -900,6 +900,7 @@ html, body {
               <option value="sao-paulo">São Paulo - SP</option>
               <option value="belo-horizonte">Belo Horizonte - MG</option>
               <option value="recife">Recife - PE</option>
+              <option value="vitoria">Vitória - ES</option>
             </select>
           </div>
 
@@ -1023,7 +1024,7 @@ html, body {
   <h2 id="cobertura-itbidata">Cobertura e atualização dos dados</h2>
   <p class="editorial-subtitulo">A cobertura depende da disponibilidade e das características das bases públicas de cada município.</p>
   <div class="bloco-editorial-grade">
-    <div><span class="editorial-icone azul" aria-hidden="true">●</span><div class="editorial-cartao-texto"><h3>Cidades atendidas</h3><p>Atualmente, a busca disponibiliza dados para Porto Alegre, Fortaleza, São Paulo, Belo Horizonte e Recife. A quantidade de anos e registros disponíveis pode variar conforme a fonte municipal.</p></div></div>
+    <div><span class="editorial-icone azul" aria-hidden="true">●</span><div class="editorial-cartao-texto"><h3>Cidades atendidas</h3><p>Atualmente, a busca disponibiliza dados para Porto Alegre, Fortaleza, São Paulo, Belo Horizonte, Recife e Vitória. A quantidade de anos e registros disponíveis pode variar conforme a fonte municipal.</p></div></div>
     <div><span class="editorial-icone verde" aria-hidden="true">⟳</span><div class="editorial-cartao-texto"><h3>Por que os dados podem mudar?</h3><p>Portais municipais podem publicar novas informações, corrigir registros ou apresentar períodos com cobertura diferente. Por isso, uma pesquisa feita hoje pode trazer resultados diferentes de uma pesquisa realizada em outra data.</p></div></div>
   </div>
 </section>
@@ -1724,6 +1725,58 @@ html, body {
         }
         return registros;
       }
+    },
+
+    vitoria: {
+      anosDisponiveis: [2026, 2025, 2024, 2023, 2022],
+      arquivoLocal: "data/itbi-vitoria.csv",
+      chaveCache: function () { return "vitoria_completo"; },
+      baixarCsv: function () {
+        return fetch(this.arquivoLocal + "?v=20261219-vitoria-1", { cache: "no-store" }).then(function (resp) {
+          if (!resp.ok) throw new Error("HTTP " + resp.status + " (arquivo local itbi-vitoria.csv)");
+          return resp.text();
+        });
+      },
+      processarCsv: function (texto, anoPedido) {
+        var linhas = texto.replace(/^\uFEFF/, "").split("\n");
+        var registros = [];
+        for (var i = 1; i < linhas.length; i++) {
+          var linha = linhas[i].replace(/\r$/, "");
+          if (!linha.trim()) continue;
+          try {
+            var campos = parseLinhaCsv(linha);
+            if (campos.length < 9) continue;
+            function c(n) {
+              var v = campos[n];
+              if (v === undefined || v === null) return null;
+              v = String(v).trim().replace(/^"|"$/g, "");
+              return v === "" ? null : v;
+            }
+            function num(n) {
+              var v = c(n);
+              if (v === null) return null;
+              var valor = Number(v.replace(/\./g, "").replace(",", "."));
+              return isFinite(valor) ? valor : null;
+            }
+            var ano = parseInt(c(0), 10);
+            if (ano !== anoPedido) continue;
+            var declarado = num(6);
+            var apurado = num(5);
+            registros.push({
+              cidadeNome: "Vitória", estadoSigla: "ES", ano: ano,
+              dataEstimativa: null, dataPagamento: null, dataReferencia: null,
+              baseCalculo: declarado, valorDeclarado: declarado, valorApuradoPmv: apurado,
+              valorM2Pmv: num(7), valorM2Contribuinte: num(8),
+              percTransmitido: null, finalidadeConstrucao: c(1), tipoOcupacao: c(1),
+              logradouro: c(4), numeroEndereco: null, numeroUnidade: null,
+              complementoEndereco: null, bairro: c(2), cep: c(3),
+              areaTotalTerreno: null, areaConstrTotal: null, areaConstrPrivativa: null,
+              anoConstrucao: null, numeroMatricula: null, numeroZona: null, situacao: null
+            });
+          } catch (e) { /* ignora linha malformada */ }
+        }
+        return registros;
+      }
     }
   };
 
@@ -2260,6 +2313,16 @@ html, body {
     html += linhaFicha("Situação", r.situacao || "—");
     html += '</div>';
     html += '</div>';
+
+    if (elCidade.value === "vitoria") {
+      html += '<div class="cartao"><p class="ficha-secao-titulo">Informações adicionais da Prefeitura de Vitória</p>';
+      html += linhaFicha("Valor apurado pela PMV", r.valorApuradoPmv != null ? formatoMoeda.format(r.valorApuradoPmv) : "—");
+      html += linhaFicha("Valor declarado pelo contribuinte", r.valorDeclarado != null ? formatoMoeda.format(r.valorDeclarado) : "—");
+      html += linhaFicha("Valor do m² — PMV", r.valorM2Pmv != null ? formatoMoeda.format(r.valorM2Pmv) : "—");
+      html += linhaFicha("Valor do m² — contribuinte", r.valorM2Contribuinte != null ? formatoMoeda.format(r.valorM2Contribuinte) : "—");
+      html += '<p class="correcao-legenda">A base municipal não informa data individual, número do imóvel ou área. O valor do m² é reproduzido conforme publicado pela Prefeitura; não é possível calcular correção monetária individual.</p>';
+      html += '</div>';
+    }
 
     html += '<h3 class="titulo-correcao">Correção do valor</h3>';
     html += '<p class="legenda-correcao">Atualiza o valor da negociação até hoje, por CDI (% à sua escolha), IPCA ou IGP-M.</p>';
