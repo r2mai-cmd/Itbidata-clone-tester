@@ -2292,55 +2292,65 @@ html, body {
     html += '</div>';
 
     html += '<div class="ficha-cartoes">';
-    html += '<div class="cartao"><p class="ficha-secao-titulo">Dados da negociação</p>';
-    html += linhaFicha("Valor da negociação", precoTxt);
-    var m2Privativo = (r.baseCalculo && r.areaConstrPrivativa) ? formatoMoeda.format(r.baseCalculo / r.areaConstrPrivativa) + " / m²" : "—";
-    html += '<div class="ficha-linha destaque-m2"><div class="ficha-rotulo">Preço do m² (privativo)</div><div class="ficha-valor">' + m2Privativo + '</div></div>';
-    html += linhaFicha("Data de referência", dataTxt(r.dataReferencia));
-    html += linhaFicha("Data estimativa", dataTxt(r.dataEstimativa));
-    html += linhaFicha("Data pagamento", dataTxt(r.dataPagamento));
-    html += linhaFicha("Percentual transmitido", percTxt);
-    html += linhaFicha("Finalidade", r.finalidadeConstrucao || "—");
-    html += '</div>';
-
-    html += '<div class="cartao"><p class="ficha-secao-titulo">Dados do imóvel</p>';
-    html += linhaFicha("Área total do terreno", areaTxt(r.areaTotalTerreno));
-    html += linhaFicha("Área construída total", areaTxt(r.areaConstrTotal));
-    html += linhaFicha("Área construída privativa", areaTxt(r.areaConstrPrivativa));
-    html += linhaFicha("Ano de construção", r.anoConstrucao || "—");
-    html += linhaFicha("Matrícula", r.numeroMatricula || "—");
-    html += linhaFicha("CEP", r.cep || "—");
-    html += linhaFicha("Situação", r.situacao || "—");
-    html += '</div>';
-    html += '</div>';
-
     if (elCidade.value === "vitoria") {
-      html += '<div class="cartao"><p class="ficha-secao-titulo">Informações adicionais da Prefeitura de Vitória</p>';
+      html += '<div class="cartao"><p class="ficha-secao-titulo">Dados da transação</p>';
+      html += linhaFicha("Valor declarado pelo contribuinte", r.valorDeclarado != null ? formatoMoeda.format(r.valorDeclarado) : "—");
+      html += '<div class="ficha-linha destaque-m2"><div class="ficha-rotulo">Valor do m² — contribuinte</div><div class="ficha-valor">' + (r.valorM2Contribuinte != null ? formatoMoeda.format(r.valorM2Contribuinte) + " / m²" : "—") + '</div></div>';
+      html += linhaFicha("Valor do m² — Prefeitura", r.valorM2Pmv != null ? formatoMoeda.format(r.valorM2Pmv) + " / m²" : "—");
+      html += linhaFicha("Exercício", r.ano || "—");
+      html += linhaFicha("Tipo de ocupação", r.tipoOcupacao || "—");
+      html += '</div>';
+      html += '<div class="cartao"><p class="ficha-secao-titulo">Localização do imóvel</p>';
+      html += linhaFicha("Logradouro", r.logradouro || "—");
+      html += linhaFicha("Bairro", r.bairro || "—");
+      html += linhaFicha("CEP", r.cep || "—");
+      html += '</div>';
+      html += '</div>';
+      html += '<div class="cartao"><p class="ficha-secao-titulo">Avaliação da Prefeitura de Vitória</p>';
       html += linhaFicha("Valor apurado pela PMV", r.valorApuradoPmv != null ? formatoMoeda.format(r.valorApuradoPmv) : "—");
       html += linhaFicha("Valor declarado pelo contribuinte", r.valorDeclarado != null ? formatoMoeda.format(r.valorDeclarado) : "—");
-      html += linhaFicha("Valor do m² — PMV", r.valorM2Pmv != null ? formatoMoeda.format(r.valorM2Pmv) : "—");
-      html += linhaFicha("Valor do m² — contribuinte", r.valorM2Contribuinte != null ? formatoMoeda.format(r.valorM2Contribuinte) : "—");
-      html += '<p class="correcao-legenda">A base municipal não informa data individual, número do imóvel ou área. O valor do m² é reproduzido conforme publicado pela Prefeitura; não é possível calcular correção monetária individual.</p>';
+      html += '<p class="correcao-legenda">A base pública de Vitória não disponibiliza data individual da transação, número do imóvel ou área. Por isso, não é possível calcular o preço por m² privativo nem corrigir este registro por CDI, IPCA ou IGP-M sem presumir informações que a fonte não fornece.</p>';
       html += '</div>';
-    }
-
-    html += '<h3 class="titulo-correcao">Correção do valor</h3>';
-    html += '<p class="legenda-correcao">Atualiza o valor da negociação até hoje, por CDI (% à sua escolha), IPCA ou IGP-M.</p>';
-
-    if (r.baseCalculo != null && r.dataReferencia) {
-      html += '<div class="cartao bloco-correcao-form">';
-      html += '  <div class="campo">';
-      html += '    <label for="input-perc-cdi">% do CDI desejado</label>';
-      html += '    <input type="text" id="input-perc-cdi" value="100" inputmode="decimal">';
-      html += '  </div>';
-      html += '  <button class="botao botao-primario" id="btn-recalcular" type="button">Recalcular correção</button>';
-      html += '  <p class="texto-erro-correcao" id="correcao-erro"></p>';
-      html += '</div>';
-      html += '<div class="cartao bloco-correcao" id="bloco-cdi"></div>';
-      html += '<div class="cartao bloco-correcao" id="bloco-ipca"></div>';
-      html += '<div class="cartao bloco-correcao" id="bloco-igpm"></div>';
+      html += '<h3 class="titulo-correcao">Correção monetária</h3>';
+      html += '<p class="legenda-correcao">Indisponível para este registro: a Prefeitura publica o exercício, mas não a data individual da transação. A correção exige uma data inicial confiável.</p>';
     } else {
-      html += '<p class="legenda-correcao">Não é possível calcular: falta o valor ou a data desta negociação.</p>';
+      html += '<div class="cartao"><p class="ficha-secao-titulo">Dados da negociação</p>';
+      html += linhaFicha("Valor da negociação", precoTxt);
+      var m2Privativo = (r.baseCalculo && r.areaConstrPrivativa) ? formatoMoeda.format(r.baseCalculo / r.areaConstrPrivativa) + " / m²" : "—";
+      html += '<div class="ficha-linha destaque-m2"><div class="ficha-rotulo">Preço do m² (privativo)</div><div class="ficha-valor">' + m2Privativo + '</div></div>';
+      html += linhaFicha("Data de referência", dataTxt(r.dataReferencia));
+      html += linhaFicha("Data estimativa", dataTxt(r.dataEstimativa));
+      html += linhaFicha("Data pagamento", dataTxt(r.dataPagamento));
+      html += linhaFicha("Percentual transmitido", percTxt);
+      html += linhaFicha("Finalidade", r.finalidadeConstrucao || "—");
+      html += '</div>';
+      html += '<div class="cartao"><p class="ficha-secao-titulo">Dados do imóvel</p>';
+      html += linhaFicha("Área total do terreno", areaTxt(r.areaTotalTerreno));
+      html += linhaFicha("Área construída total", areaTxt(r.areaConstrTotal));
+      html += linhaFicha("Área construída privativa", areaTxt(r.areaConstrPrivativa));
+      html += linhaFicha("Ano de construção", r.anoConstrucao || "—");
+      html += linhaFicha("Matrícula", r.numeroMatricula || "—");
+      html += linhaFicha("CEP", r.cep || "—");
+      html += linhaFicha("Situação", r.situacao || "—");
+      html += '</div>';
+      html += '</div>';
+      html += '<h3 class="titulo-correcao">Correção do valor</h3>';
+      html += '<p class="legenda-correcao">Atualiza o valor da negociação até hoje, por CDI (% à sua escolha), IPCA ou IGP-M.</p>';
+      if (r.baseCalculo != null && r.dataReferencia) {
+        html += '<div class="cartao bloco-correcao-form">';
+        html += '  <div class="campo">';
+        html += '    <label for="input-perc-cdi">% do CDI desejado</label>';
+        html += '    <input type="text" id="input-perc-cdi" value="100" inputmode="decimal">';
+        html += '  </div>';
+        html += '  <button class="botao botao-primario" id="btn-recalcular" type="button">Recalcular correção</button>';
+        html += '  <p class="texto-erro-correcao" id="correcao-erro"></p>';
+        html += '</div>';
+        html += '<div class="cartao bloco-correcao" id="bloco-cdi"></div>';
+        html += '<div class="cartao bloco-correcao" id="bloco-ipca"></div>';
+        html += '<div class="cartao bloco-correcao" id="bloco-igpm"></div>';
+      } else {
+        html += '<p class="legenda-correcao">Não é possível calcular: falta o valor ou a data desta negociação.</p>';
+      }
     }
 
     elDetalhe.innerHTML = html;
