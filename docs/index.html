@@ -1737,10 +1737,10 @@ html, body {
         });
       },
       processarCsv: function (texto, anoPedido) {
-        var linhas = texto.replace(/^\\uFEFF/, "").split("\\n");
+        var linhas = texto.replace(/^\uFEFF/, "").split("\n");
         var registros = [];
         for (var i = 1; i < linhas.length; i++) {
-          var linha = linhas[i].replace(/\\r$/, "");
+          var linha = linhas[i].replace(/\r$/, "");
           if (!linha.trim()) continue;
           try {
             var c = linha.split(";");
