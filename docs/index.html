@@ -900,6 +900,7 @@ html, body {
               <option value="sao-paulo">São Paulo - SP</option>
               <option value="belo-horizonte">Belo Horizonte - MG</option>
               <option value="recife">Recife - PE</option>
+              <option value="vitoria">Vitória - ES</option>
             </select>
           </div>
 
@@ -1724,6 +1725,47 @@ html, body {
         }
         return registros;
       }
+    },
+    vitoria: {
+      anosDisponiveis: [2026, 2025, 2024, 2023, 2022],
+      arquivoLocal: "data/itbi-vitoria.csv",
+      chaveCache: function () { return "vitoria_completo"; },
+      baixarCsv: function () {
+        return fetch(this.arquivoLocal + "?v=20261218-vitoria-1", { cache: "no-store" }).then(function (resp) {
+          if (!resp.ok) throw new Error("HTTP " + resp.status + " (arquivo local itbi-vitoria.csv)");
+          return resp.text();
+        });
+      },
+      processarCsv: function (texto, anoPedido) {
+        var linhas = texto.replace(/^\uFEFF/, "").split("\n");
+        var registros = [];
+        for (var i = 1; i < linhas.length; i++) {
+          var linha = linhas[i].replace(/\r$/, "");
+          if (!linha.trim()) continue;
+          try {
+            var c = linha.split(";");
+            if (c.length < 9 || parseInt(c[0], 10) !== anoPedido) continue;
+            function num(v) {
+              if (v === undefined || v === null || String(v).trim() === "") return null;
+              var n = Number(String(v).trim().replace(",", "."));
+              return isNaN(n) ? null : n;
+            }
+            registros.push({
+              cidadeId: "vitoria", cidadeNome: "Vitória", estadoSigla: "ES",
+              ano: anoPedido, exercicio: anoPedido,
+              dataEstimativa: null, dataPagamento: null, dataReferencia: null,
+              baseCalculo: num(c[6]), valorDeclarado: num(c[6]), valorApuradoPMV: num(c[5]),
+              valorM2PMV: num(c[7]), valorM2Contribuinte: num(c[8]),
+              tipoOcupacao: c[1] || null, finalidadeConstrucao: c[1] || null,
+              logradouro: c[4] || null, numeroEndereco: null, numeroUnidade: null,
+              complementoEndereco: null, bairro: c[2] || null, cep: c[3] || null,
+              areaTotalTerreno: null, areaConstrTotal: null, areaConstrPrivativa: null,
+              anoConstrucao: null, numeroMatricula: null, numeroZona: null, situacao: null
+            });
+          } catch (e) {}
+        }
+        return registros;
+      }
     }
   };
 
@@ -2093,7 +2135,7 @@ html, body {
       var indiceReal = ultimosRegistros.indexOf(r);
       var card = document.createElement("div");
       card.className = "resultado";
-      var dataTxt = formatarDataBr(r.dataReferencia) || "sem data";
+      var dataTxt = formatarDataBr(r.dataReferencia) || (r.cidadeId === "vitoria" ? "Exercício " + r.exercicio : "sem data");
       var subTxt = [r.bairro, r.finalidadeConstrucao].filter(Boolean).join(" · ");
       var precoTxt = (r.baseCalculo !== null && r.baseCalculo !== undefined && r.baseCalculo > 0)
         ? formatoMoeda.format(r.baseCalculo)
@@ -2240,14 +2282,23 @@ html, body {
 
     html += '<div class="ficha-cartoes">';
     html += '<div class="cartao"><p class="ficha-secao-titulo">Dados da negociação</p>';
-    html += linhaFicha("Valor da negociação", precoTxt);
+    html += linhaFicha(r.cidadeId === "vitoria" ? "Valor declarado pelo contribuinte" : "Valor da negociação", precoTxt);
     var m2Privativo = (r.baseCalculo && r.areaConstrPrivativa) ? formatoMoeda.format(r.baseCalculo / r.areaConstrPrivativa) + " / m²" : "—";
     html += '<div class="ficha-linha destaque-m2"><div class="ficha-rotulo">Preço do m² (privativo)</div><div class="ficha-valor">' + m2Privativo + '</div></div>';
-    html += linhaFicha("Data de referência", dataTxt(r.dataReferencia));
-    html += linhaFicha("Data estimativa", dataTxt(r.dataEstimativa));
-    html += linhaFicha("Data pagamento", dataTxt(r.dataPagamento));
+    if (r.cidadeId === "vitoria") {
+      html += linhaFicha("Exercício", r.exercicio);
+    } else {
+      html += linhaFicha("Data de referência", dataTxt(r.dataReferencia));
+      html += linhaFicha("Data estimativa", dataTxt(r.dataEstimativa));
+      html += linhaFicha("Data pagamento", dataTxt(r.dataPagamento));
+    }
     html += linhaFicha("Percentual transmitido", percTxt);
-    html += linhaFicha("Finalidade", r.finalidadeConstrucao || "—");
+    html += linhaFicha(r.cidadeId === "vitoria" ? "Ocupação" : "Finalidade", r.cidadeId === "vitoria" ? (r.tipoOcupacao || "—") : (r.finalidadeConstrucao || "—"));
+    if (r.cidadeId === "vitoria") {
+      html += linhaFicha("Valor apurado pela Prefeitura", r.valorApuradoPMV != null ? formatoMoeda.format(r.valorApuradoPMV) : "—");
+      html += linhaFicha("Valor do m² — PMV", r.valorM2PMV != null ? formatoMoeda.format(r.valorM2PMV) : "—");
+      html += linhaFicha("Valor do m² — contribuinte", r.valorM2Contribuinte != null ? formatoMoeda.format(r.valorM2Contribuinte) : "—");
+    }
     html += '</div>';
 
     html += '<div class="cartao"><p class="ficha-secao-titulo">Dados do imóvel</p>';

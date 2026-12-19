@@ -23,5 +23,10 @@
     "nome": "Recife - PE",
     "fonte_atualizada_em": "02/09/2026",
     "fonte": "Portal de Dados Abertos do Recife"
+  },
+  "vitoria": {
+    "nome": "Vitória - ES",
+    "fonte_atualizada_em": "18/12/2026",
+    "fonte": "Painel Valor m² ITBI — Portal da Transparência da Prefeitura de Vitória"
   }
 }
