@@ -38,7 +38,7 @@ h2{font-size:1.12rem;margin:0 0 18px;text-transform:uppercase}.field{margin-bott
 <div class="field"><label>Sistema de amortização</label><div class="seg" id="sistema"><button type="button" class="active" data-sistema="SAC">SAC</button><button type="button" data-sistema="PRICE">PRICE</button></div></div>
 <div class="field"><label for="prazo">Prazo do financiamento</label><select id="prazo"><option value="5">5 anos</option><option value="10">10 anos</option><option value="15">15 anos</option><option value="20">20 anos</option><option value="25">25 anos</option><option value="30">30 anos</option><option value="35" selected>35 anos</option></select></div>
 <div class="two">
-<div class="field"><label for="juros">Juros contratuais (% a.a.)</label><input id="juros" inputmode="decimal" value="13,5"></div>
+<div class="field"><label for="juros">Juros contratuais (% a.a.)</label><input id="juros" inputmode="decimal" value="11,5"><small>Taxa sugerida inicial: 11,5% ao ano. Você pode ajustar conforme a proposta do banco.</small></div>
 <div class="field"><label for="indexador">TR / indexador (% a.a.)</label><input id="indexador" inputmode="decimal" value="2,0"><small>Hipótese média anual para corrigir saldo e parcelas no modelo simplificado.</small></div>
 </div>
 <div class="two">
@@ -127,7 +127,7 @@ ctx.fillStyle="#6b6a63";ctx.textAlign="center";var step=Math.max(1,Math.ceil((sa
 var leg=document.getElementById("legenda");if(leg)leg.textContent="■ Imóvel projetado   ■ Saldo devedor";
 }
 document.getElementById("calcular").addEventListener("click",calcular);
-document.getElementById("limpar").addEventListener("click",function(){document.getElementById("preco").value="450.000,00";document.getElementById("entrada").value="90.000,00";document.getElementById("prazo").value="35";document.getElementById("juros").value="13,5";document.getElementById("indexador").value="2,0";document.getElementById("inflacao").value="4,0";document.getElementById("valorizacao").value="0,0";sistema="SAC";document.querySelectorAll("#sistema button").forEach(function(b){b.classList.toggle("active",b.dataset.sistema==="SAC")});calcular()});
+document.getElementById("limpar").addEventListener("click",function(){document.getElementById("preco").value="450.000,00";document.getElementById("entrada").value="90.000,00";document.getElementById("prazo").value="35";document.getElementById("juros").value="11,5";document.getElementById("indexador").value="2,0";document.getElementById("inflacao").value="4,0";document.getElementById("valorizacao").value="0,0";sistema="SAC";document.querySelectorAll("#sistema button").forEach(function(b){b.classList.toggle("active",b.dataset.sistema==="SAC")});calcular()});
 window.addEventListener("resize",calcular);calcular();
 })();
 </script>
