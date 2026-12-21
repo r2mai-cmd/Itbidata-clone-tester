@@ -55,14 +55,14 @@ function n(id){const s=document.getElementById(id).value.trim().replace(/\./g,""
 function money(el){const d=el.value.replace(/\D/g,"");el.value=d?(Number(d)/100).toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2}):""}
 ["saldo","extra","aporte","parcelaAtual","jurosParcela","amortizacaoParcela"].forEach(id=>document.getElementById(id).addEventListener("input",e=>money(e.target)));
 document.querySelectorAll("#sistema button").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll("#sistema button").forEach(x=>x.classList.remove("active"));b.classList.add("active");sistema=b.dataset.v;calcular()}));
-function simulate(mode,initial,rate,months,extra,one,oneMonth,parcelaInformada,amortizacaoInformada){
+function simulate(mode,initial,rate,months,extra,one,oneMonth,parcelaInformada,amortizacaoInformada,jurosInformado){
  let bal=initial,interest=0,paid=0,first=0,firstAfter=0,month=0,series=[bal],annual={};
  const originalPayment=sistema==="PRICE"?(parcelaInformada>0?parcelaInformada:(rate===0?initial/months:initial*rate/(1-Math.pow(1+rate,-months)))):0;
  const amortizacaoSAC=sistema==="SAC"?(amortizacaoInformada>0?amortizacaoInformada:(parcelaInformada>0?Math.max(0,parcelaInformada-initial*rate):initial/months)):0;
  for(let m=1;m<=months && bal>0.005;m++){
-  const opening=bal,charge=opening*rate;let regular,principal;
+  const opening=bal;let charge=(m===1&&jurosInformado>0)?jurosInformado:opening*rate;let regular,principal;
   if(sistema==="SAC"){const remaining=months-m+1;principal=mode==="reducePayment"?bal/remaining:amortizacaoSAC;regular=principal+charge;}
-  else{regular=originalPayment;principal=Math.max(0,regular-charge);}
+  else{regular=(m===1&&amortizacaoInformada>0)?charge+amortizacaoInformada:originalPayment;principal=(m===1&&amortizacaoInformada>0)?amortizacaoInformada:Math.max(0,regular-charge);}
   if(mode==="reducePayment" && m>1 && sistema==="PRICE"){
    const remain=months-m+1;regular=rate===0?bal/remain:bal*rate/(1-Math.pow(1+rate,-remain));principal=Math.max(0,regular-charge);
   }
@@ -79,11 +79,11 @@ function simulate(mode,initial,rate,months,extra,one,oneMonth,parcelaInformada,a
  }
  return {interest,paid,month,first,firstAfter:firstAfter||first,series,annual,final:bal};
 }
-function baseSim(initial,rate,months,parcelaInformada,amortizacaoInformada){
+function baseSim(initial,rate,months,parcelaInformada,amortizacaoInformada,jurosInformado){
  let bal=initial,interest=0,month=0,series=[bal],annual={};
  const payment=sistema==="PRICE"?(parcelaInformada>0?parcelaInformada:(rate===0?initial/months:initial*rate/(1-Math.pow(1+rate,-months)))):0;
  const amortizacaoSAC=sistema==="SAC"?(amortizacaoInformada>0?amortizacaoInformada:(parcelaInformada>0?Math.max(0,parcelaInformada-initial*rate):initial/months)):0;
- for(let m=1;m<=months&&bal>0.005;m++){const charge=bal*rate;let amort=sistema==="SAC"?amortizacaoSAC:Math.max(0,payment-charge);amort=Math.min(bal,amort);bal=Math.max(0,bal-amort);interest+=charge;month=m;if(m%12===0||bal<=.005)series.push(bal);if(m%12===0||bal<=.005)annual[Math.ceil(m/12)]=bal;}
+ for(let m=1;m<=months&&bal>0.005;m++){const charge=(m===1&&jurosInformado>0)?jurosInformado:bal*rate;let amort=sistema==="SAC"?amortizacaoSAC:(m===1&&amortizacaoInformada>0?amortizacaoInformada:Math.max(0,payment-charge));amort=Math.min(bal,amort);bal=Math.max(0,bal-amort);interest+=charge;month=m;if(m%12===0||bal<=.005)series.push(bal);if(m%12===0||bal<=.005)annual[Math.ceil(m/12)]=bal;}
  return {interest,month,series,annual};
 }
 function simularInvestimento(meses,extra,aporte,mesAporte,taxaAnual,aliquota,mesQuitacao,modoAmortizar,saldoInicial,jurosAnuais){
@@ -116,7 +116,7 @@ function simularInvestimento(meses,extra,aporte,mesAporte,taxaAnual,aliquota,mes
 function calcular(){
  const saldo=n("saldo"),juros=n("juros")/100,months=Number(document.getElementById("prazo").value),parcelaDigitada=n("parcelaAtual"),jurosParcela=n("jurosParcela"),amortizacaoParcela=n("amortizacaoParcela"),temDetalhamento=jurosParcela>0||amortizacaoParcela>0,parcelaAtual=temDetalhamento?jurosParcela+amortizacaoParcela:parcelaDigitada,amortizacaoInformada=amortizacaoParcela,extra=n("extra"),one=n("aporte"),oneMonth=Math.max(1,Math.min(months,Number(document.getElementById("mesaporte").value)||1));const cdiPct=n("cdi")/100,percentualCdi=n("percentualCdi")/100,ir=Number(document.getElementById("ir").value);
  if(saldo<=0||juros<0||juros>1||!Number.isFinite(months)||!Number.isInteger(months)||months<1||months>600||extra<0||one<0||parcelaAtual<0||jurosParcela<0||amortizacaoParcela<0||(temDetalhamento&&(jurosParcela<=0||amortizacaoParcela<=0))||cdiPct<0||cdiPct>3||percentualCdi<0||percentualCdi>3){alert("Confira os valores informados. O prazo deve estar entre 1 e 600 meses e as taxas de investimento devem ser válidas.");return}
- const rate=Math.pow(1+juros,1/12)-1;if(temDetalhamento&&amortizacaoParcela>=saldo){alert("A amortização informada deve ser menor que o saldo devedor.");return}if(parcelaAtual>0&&parcelaAtual<=saldo*rate){alert("A prestação informada precisa ser maior que os juros do mês para amortizar o saldo devedor.");return}const base=baseSim(saldo,rate,months,parcelaAtual,amortizacaoInformada),rp=simulate("reduceTerm",saldo,rate,months,extra,one,oneMonth,parcelaAtual,amortizacaoInformada),rv=simulate("reducePayment",saldo,rate,months,extra,one,oneMonth,parcelaAtual,amortizacaoInformada);
+ const rate=Math.pow(1+juros,1/12)-1;if(temDetalhamento&&amortizacaoParcela>=saldo){alert("A amortização informada deve ser menor que o saldo devedor.");return}if(parcelaAtual>0&&parcelaAtual<=(temDetalhamento?jurosParcela:saldo*rate)){alert("A prestação informada precisa ser maior que os juros do mês para amortizar o saldo devedor.");return}const base=baseSim(saldo,rate,months,parcelaAtual,amortizacaoInformada,jurosParcela),rp=simulate("reduceTerm",saldo,rate,months,extra,one,oneMonth,parcelaAtual,amortizacaoInformada,jurosParcela),rv=simulate("reducePayment",saldo,rate,months,extra,one,oneMonth,parcelaAtual,amortizacaoInformada,jurosParcela);
  const ep=Math.max(0,base.interest-rp.interest),ev=Math.max(0,base.interest-rv.interest);
  document.getElementById("economiaPrazo").textContent=fmt.format(ep);
  document.getElementById("jurosBase").textContent=fmt.format(base.interest);
