@@ -21,7 +21,7 @@
 <div class="form">
 <h2>Dados do financiamento</h2>
 <div class="field"><label for="saldo">Saldo devedor atual (R$)</label><input id="saldo" inputmode="decimal" value="400.000,00"></div>
-<div class="two"><div class="field"><label for="juros">Juros do financiamento (% a.a.)</label><input id="juros" inputmode="decimal" value="11,5"></div><div class="field"><label for="prazo">Prazo restante</label><select id="prazo"><option value="60">5 anos</option><option value="120">10 anos</option><option value="180">15 anos</option><option value="240">20 anos</option><option value="300">25 anos</option><option value="360" selected>30 anos</option></select></div></div>
+<div class="two"><div class="field"><label for="juros">Juros do financiamento (% a.a.)</label><input id="juros" inputmode="decimal" value="11,5"></div><div class="field"><label for="prazo">Prazo restante (anos)</label><input id="prazo" type="number" min="1" max="50" step="1" value="30"><small>Digite o prazo que falta para quitar o financiamento, de 1 a 50 anos.</small></div></div>
 <div class="field"><label>Sistema de amortização</label><div class="seg" id="sistema"><button type="button" class="active" data-v="SAC">SAC</button><button type="button" data-v="PRICE">PRICE</button></div></div>
 <div class="field"><label for="extra">Valor extra para amortizar (R$)</label><input id="extra" inputmode="decimal" value="1.000,00"><small>Valor adicional pago todo mês, além da prestação normal.</small></div>
 <div class="two"><div class="field"><label for="aporte">Amortização extraordinária (R$)</label><input id="aporte" inputmode="decimal" value="0,00"><small>Aporte único, se houver.</small></div><div class="field"><label for="mesaporte">Mês do aporte único</label><input id="mesaporte" type="number" min="1" max="360" value="12"><small>Contado a partir de agora.</small></div></div>
@@ -81,8 +81,8 @@ function baseSim(initial,rate,months){
  return {interest,month,series,annual};
 }
 function calcular(){
- const saldo=n("saldo"),juros=n("juros")/100,months=Number(document.getElementById("prazo").value),extra=n("extra"),one=n("aporte"),oneMonth=Math.max(1,Math.min(months,Number(document.getElementById("mesaporte").value)||1));
- if(saldo<=0||juros<0||juros>1||extra<0||one<0){alert("Confira os valores informados.");return}
+ const saldo=n("saldo"),juros=n("juros")/100,years=Number(document.getElementById("prazo").value),months=Math.round(years*12),extra=n("extra"),one=n("aporte"),oneMonth=Math.max(1,Math.min(months,Number(document.getElementById("mesaporte").value)||1));
+ if(saldo<=0||juros<0||juros>1||!Number.isFinite(years)||years<1||years>50||extra<0||one<0){alert("Confira os valores informados. O prazo deve estar entre 1 e 50 anos.");return}
  const rate=Math.pow(1+juros,1/12)-1,base=baseSim(saldo,rate,months),rp=simulate("reduceTerm",saldo,rate,months,extra,one,oneMonth),rv=simulate("reducePayment",saldo,rate,months,extra,one,oneMonth);
  const ep=Math.max(0,base.interest-rp.interest),ev=Math.max(0,base.interest-rv.interest);
  document.getElementById("economiaPrazo").textContent=fmt.format(ep);
