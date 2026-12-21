@@ -25,7 +25,7 @@
 <div class="field"><label>Sistema de amortização</label><div class="seg" id="sistema"><button type="button" class="active" data-v="SAC">SAC</button><button type="button" data-v="PRICE">PRICE</button></div></div>
 <div class="field"><label for="extra">Valor extra para amortizar (R$)</label><input id="extra" inputmode="decimal" value="1.000,00"><small>Valor adicional pago todo mês, além da prestação normal.</small></div>
 <div class="two"><div class="field"><label for="aporte">Amortização extraordinária (R$)</label><input id="aporte" inputmode="decimal" value="0,00"><small>Aporte único, se houver.</small></div><div class="field"><label for="mesaporte">Mês do aporte único</label><input id="mesaporte" type="number" min="1" max="360" value="12"><small>Contado a partir de agora.</small></div></div>
-<div class="two"><div class="field"><label for="cdi">Rentabilidade bruta do investimento (% a.a.)</label><input id="cdi" inputmode="decimal" value="10,0"><small>Informe a taxa anual bruta estimada da aplicação, antes do IR.</small></div><div class="field"><label for="ir">IR sobre o rendimento</label><select id="ir"><option value="0.225">22,5% (até 180 dias)</option><option value="0.20">20% (181 a 360 dias)</option><option value="0.175">17,5% (361 a 720 dias)</option><option value="0.15" selected>15% (acima de 720 dias)</option><option value="0">Isento / sem IR</option></select><small>Alíquota simplificada sobre o ganho no resgate.</small></div></div>
+<div class="two"><div class="field"><label for="cdi">CDI anual (% a.a.)</label><input id="cdi" inputmode="decimal" value="10,0"><small>Informe a taxa anual do CDI usada na simulação.</small></div><div class="field"><label for="percentualCdi">Percentual do CDI</label><input id="percentualCdi" inputmode="decimal" value="100,0"><small>Ex.: 100% do CDI,  D+0 ou CDB/LCI conforme a aplicação.</small></div></div><div class="field"><label for="ir">IR sobre o rendimento</label><select id="ir"><option value="0.225">22,5% (até 180 dias)</option><option value="0.20">20% (181 a 360 dias)</option><option value="0.175">17,5% (361 a 720 dias)</option><option value="0.15" selected>15% (acima de 720 dias)</option><option value="0">Isento / sem IR</option></select><small>Alíquota simplificada sobre o ganho no resgate.</small></div></div>
 <button class="action" id="calcular" type="button">Comparar estratégias</button>
 </div>
 <div class="results">
@@ -110,8 +110,8 @@ function simularInvestimento(meses,extra,aporte,mesAporte,taxaAnual,aliquota,mes
  return {bruto,liquido:bruto-imposto,aportado,rendimento,imposto};
 }
 function calcular(){
- const saldo=n("saldo"),juros=n("juros")/100,months=Number(document.getElementById("prazo").value),extra=n("extra"),one=n("aporte"),oneMonth=Math.max(1,Math.min(months,Number(document.getElementById("mesaporte").value)||1));const cdiPct=n("cdi")/100,ir=Number(document.getElementById("ir").value);
- if(saldo<=0||juros<0||juros>1||!Number.isFinite(months)||!Number.isInteger(months)||months<1||months>600||extra<0||one<0||cdiPct<0||cdiPct>3){alert("Confira os valores informados. O prazo deve estar entre 1 e 600 meses e a rentabilidade deve ser válida.");return}
+ const saldo=n("saldo"),juros=n("juros")/100,months=Number(document.getElementById("prazo").value),extra=n("extra"),one=n("aporte"),oneMonth=Math.max(1,Math.min(months,Number(document.getElementById("mesaporte").value)||1));const cdiPct=n("cdi")/100,percentualCdi=n("percentualCdi")/100,ir=Number(document.getElementById("ir").value);
+ if(saldo<=0||juros<0||juros>1||!Number.isFinite(months)||!Number.isInteger(months)||months<1||months>600||extra<0||one<0||cdiPct<0||cdiPct>3||percentualCdi<0||percentualCdi>3){alert("Confira os valores informados. O prazo deve estar entre 1 e 600 meses e as taxas de investimento devem ser válidas.");return}
  const rate=Math.pow(1+juros,1/12)-1,base=baseSim(saldo,rate,months),rp=simulate("reduceTerm",saldo,rate,months,extra,one,oneMonth),rv=simulate("reducePayment",saldo,rate,months,extra,one,oneMonth);
  const ep=Math.max(0,base.interest-rp.interest),ev=Math.max(0,base.interest-rv.interest);
  document.getElementById("economiaPrazo").textContent=fmt.format(ep);
@@ -126,7 +126,7 @@ function calcular(){
  document.getElementById("resParcela").textContent=fmt.format(rv.firstAfter);
  document.getElementById("detParcela").textContent="Prazo mantido: "+months+" meses.";
  document.getElementById("detParcela2").textContent="Economia de juros: "+fmt.format(ev)+".";
- const taxaInvestAnual=n("cdi")/100;
+ const taxaInvestAnual=cdiPct*percentualCdi;
  const investAmort=simularInvestimento(months,extra,one,oneMonth,taxaInvestAnual,ir,rp.month,true,saldo,juros);
  const investAlternativa=simularInvestimento(months,extra,one,oneMonth,taxaInvestAnual,ir,rp.month,false,saldo,juros);
  const diferenca=investAlternativa.liquido-investAmort.liquido;
