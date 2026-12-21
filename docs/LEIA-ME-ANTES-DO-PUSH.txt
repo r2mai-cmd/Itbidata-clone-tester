@@ -6,6 +6,6 @@ Alterações desta versão:
 - Rodapé reduzido aos três links institucionais solicitados.
 - Pesquisa de logradouro normalizada para aceitar abreviações e nomes por extenso (Av./Av/Avenida, Prof./Prof/Professor, R./Rua, Pres./Presidente etc.).
 - Lógica de carregamento/parsing dos dados não foi alterada.
-- index-before-layout-restoration.html contém a versão anterior para rollback.
+- As cópias de segurança HTML foram movidas para a pasta /backups, fora da pasta pública do GitHub Pages. Para rollback, consulte o histórico de commits ou os arquivos em /backups.
 
 Teste primeiro no clone/homologação.
