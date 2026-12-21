@@ -52,17 +52,17 @@ function money(el){const d=el.value.replace(/\D/g,"");el.value=d?(Number(d)/100)
 ["saldo","extra","aporte"].forEach(id=>document.getElementById(id).addEventListener("input",e=>money(e.target)));
 document.querySelectorAll("#sistema button").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll("#sistema button").forEach(x=>x.classList.remove("active"));b.classList.add("active");sistema=b.dataset.v;calcular()}));
 function simulate(mode,initial,rate,months,extra,one,oneMonth){
- let bal=initial,interest=0,paid=0,first=0,month=0,series=[bal],annual={};
+ let bal=initial,interest=0,paid=0,first=0,firstAfter=0,month=0,series=[bal],annual={};
  const originalPayment=sistema==="PRICE"?(rate===0?initial/months:initial*rate/(1-Math.pow(1+rate,-months))):0;
  for(let m=1;m<=months && bal>0.005;m++){
   const opening=bal,charge=opening*rate;let regular,principal;
-  if(sistema==="SAC"){principal=initial/months;regular=principal+charge;if(mode==="reducePayment")principal=Math.min(bal,principal);}
+  if(sistema==="SAC"){const remaining=months-m+1;principal=mode==="reducePayment"?bal/remaining:initial/months;regular=principal+charge;}
   else{regular=originalPayment;principal=Math.max(0,regular-charge);}
   if(mode==="reducePayment" && m>1 && sistema==="PRICE"){
    const remain=months-m+1;regular=rate===0?bal/remain:bal*rate/(1-Math.pow(1+rate,-remain));principal=Math.max(0,regular-charge);
   }
   regular=Math.min(regular,bal+charge);principal=Math.min(bal,Math.max(0,regular-charge));
-  if(m===1)first=regular;
+  if(m===1)first=regular;if(m===2)firstAfter=regular;
   let extraNow=extra+(m===oneMonth?one:0);
   let due=bal+charge-principal;
   extraNow=Math.min(extraNow,Math.max(0,due));
@@ -72,7 +72,7 @@ function simulate(mode,initial,rate,months,extra,one,oneMonth){
   if(m%12===0||bal<=0.005)series.push(bal);
   if(mode==="reduceTerm" && bal<=0.005)break;
  }
- return {interest,paid,month,first,series,annual,final:bal};
+ return {interest,paid,month,first,firstAfter:firstAfter||first,series,annual,final:bal};
 }
 function baseSim(initial,rate,months){
  let bal=initial,interest=0,month=0,series=[bal],annual={};
@@ -90,11 +90,11 @@ function calcular(){
  document.getElementById("jurosRP").textContent=fmt.format(rp.interest);
  document.getElementById("jurosRV").textContent=fmt.format(rv.interest);
  document.getElementById("quitacao").textContent=rp.month+" meses ("+Math.floor(rp.month/12)+" anos e "+rp.month%12+" meses)";
- document.getElementById("novaParcela").textContent=fmt.format(rv.first);
+ document.getElementById("novaParcela").textContent=fmt.format(rv.firstAfter);
  document.getElementById("resPrazo").textContent=rp.month+" meses";
  document.getElementById("detPrazo").textContent="Quitação em "+Math.floor(rp.month/12)+" anos e "+rp.month%12+" meses.";
  document.getElementById("detPrazo2").textContent="Economia de juros: "+fmt.format(ep)+".";
- document.getElementById("resParcela").textContent=fmt.format(rv.first);
+ document.getElementById("resParcela").textContent=fmt.format(rv.firstAfter);
  document.getElementById("detParcela").textContent="Prazo mantido: "+months+" meses.";
  document.getElementById("detParcela2").textContent="Economia de juros: "+fmt.format(ev)+".";
  const tbody=document.getElementById("tabela");tbody.innerHTML="";
