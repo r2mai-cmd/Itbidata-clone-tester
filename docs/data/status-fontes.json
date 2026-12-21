@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-12-15T04:38:03+00:00",
+  "checked_at_utc": "2026-12-21T17:40:12+00:00",
   "purpose": "Monitoramento de metadados oficiais. Nenhum CSV publicado pelo site é alterado por esta rotina.",
   "sources": {
     "porto-alegre": {
@@ -97,8 +97,354 @@
     "belo-horizonte": {
       "name": "Belo Horizonte",
       "portal": "https://dados.pbh.gov.br/dataset/itbi-relatorios",
-      "status": "error",
-      "error": "HTTPError: HTTP Error 502: Bad Gateway"
+      "dataset_id": "0e13bf71-5355-47ce-8607-966413b08c0a",
+      "dataset_title": "ITBI Relatórios",
+      "metadata_created": "2024-07-15T14:31:49.943893",
+      "metadata_modified": "2026-12-21T14:17:24.767991",
+      "resources_count": 34,
+      "resources": [
+        {
+          "id": "3ec0d42e-5ca2-4937-97c7-dd7a09973f06",
+          "name": "2026 - Novembro - ITBI Relatórios",
+          "format": "CSV",
+          "last_modified": "2026-12-16T17:41:46.686189",
+          "created": "2026-12-16T17:41:46.855812",
+          "metadata_modified": "2026-12-16T17:41:53.872101",
+          "size": 446343,
+          "url": "https://ckan.pbh.gov.br/dataset/0e13bf71-5355-47ce-8607-966413b08c0a/resource/3ec0d42e-5ca2-4937-97c7-dd7a09973f06/download/pda_itbi_relatorio_202611.csv"
+        },
+        {
+          "id": "bf68b894-7144-440b-a6c8-1a39a3fc9042",
+          "name": "2026 - Outubro - ITBI Relatórios",
+          "format": "CSV",
+          "last_modified": "2026-12-04T14:09:11.105471",
+          "created": "2026-12-04T14:09:11.282780",
+          "metadata_modified": "2026-12-04T14:09:14.887498",
+          "size": 408344,
+          "url": "https://ckan.pbh.gov.br/dataset/0e13bf71-5355-47ce-8607-966413b08c0a/resource/bf68b894-7144-440b-a6c8-1a39a3fc9042/download/pda_itbi_relatorio_202610.csv"
+        },
+        {
+          "id": "255cd101-66ac-4a76-9a4c-793719d88c21",
+          "name": "2026 - Setembro - ITBI Relatórios",
+          "format": "CSV",
+          "last_modified": "2026-11-03T14:13:57.916550",
+          "created": "2026-11-03T14:13:58.178351",
+          "metadata_modified": "2026-11-03T14:14:03.022094",
+          "size": 394582,
+          "url": "https://ckan.pbh.gov.br/dataset/0e13bf71-5355-47ce-8607-966413b08c0a/resource/255cd101-66ac-4a76-9a4c-793719d88c21/download/pda_itbi_relatorio_202609.csv"
+        },
+        {
+          "id": "17dc691a-fcc8-4932-aadb-cf02bd2f52bb",
+          "name": "2026 - Agosto - ITBI Relatórios",
+          "format": "CSV",
+          "last_modified": "2026-09-17T21:10:05.893800",
+          "created": "2026-09-17T21:10:06.214775",
+          "metadata_modified": "2026-09-17T21:10:10.779905",
+          "size": 446682,
+          "url": "https://ckan.pbh.gov.br/dataset/0e13bf71-5355-47ce-8607-966413b08c0a/resource/17dc691a-fcc8-4932-aadb-cf02bd2f52bb/download/pda_itbi_relatorio_202608.csv"
+        },
+        {
+          "id": "0207f55f-6733-4612-bd6a-cd9035381cd0",
+          "name": "2026 - Junho - ITBI Relatórios",
+          "format": "CSV",
+          "last_modified": "2026-09-08T17:51:04.431668",
+          "created": "2026-07-10T17:47:54.658564",
+          "metadata_modified": "2026-09-08T17:51:04.543642",
+          "size": 457662,
+          "url": "https://ckan.pbh.gov.br/dataset/0e13bf71-5355-47ce-8607-966413b08c0a/resource/0207f55f-6733-4612-bd6a-cd9035381cd0/download/pda_itbi_relatorio_202606.csv"
+        },
+        {
+          "id": "39f518a9-c027-41af-868d-0befa2d8f783",
+          "name": "2026 - Julho - ITBI Relatórios",
+          "format": "CSV",
+          "last_modified": "2026-09-08T12:23:24.781482",
+          "created": "2026-09-08T12:23:25.244719",
+          "metadata_modified": "2026-09-08T17:48:52.224992",
+          "size": 517694,
+          "url": "https://ckan.pbh.gov.br/dataset/0e13bf71-5355-47ce-8607-966413b08c0a/resource/39f518a9-c027-41af-868d-0befa2d8f783/download/pda_itbi_relatorio_202607.csv"
+        },
+        {
+          "id": "5abcaa09-f12c-4235-8298-b575ab008ace",
+          "name": "2026 - Maio - ITBI Relatórios",
+          "format": "CSV",
+          "last_modified": "2026-06-16T10:26:47.549550",
+          "created": "2026-06-16T10:26:47.801024",
+          "metadata_modified": "2026-06-16T10:26:53.200621",
+          "size": 391493,
+          "url": "https://ckan.pbh.gov.br/dataset/0e13bf71-5355-47ce-8607-966413b08c0a/resource/5abcaa09-f12c-4235-8298-b575ab008ace/download/pda_itbi_relatorio_202605.csv"
+        },
+        {
+          "id": "9739d3c2-0f38-4aff-9c68-877df748f2ae",
+          "name": "2026 - Abril - ITBI Relatórios",
+          "format": "CSV",
+          "last_modified": "2026-05-08T17:40:31.901381",
+          "created": "2026-05-08T17:40:32.185465",
+          "metadata_modified": "2026-05-08T17:40:37.406526",
+          "size": 417226,
+          "url": "https://ckan.pbh.gov.br/dataset/0e13bf71-5355-47ce-8607-966413b08c0a/resource/9739d3c2-0f38-4aff-9c68-877df748f2ae/download/pda_itbi_relatorio_202604.csv"
+        },
+        {
+          "id": "0773a6b9-b107-4692-9b85-760221ec3abb",
+          "name": "2026 - Março -  ITBI Relatórios",
+          "format": "CSV",
+          "last_modified": "2026-04-09T17:07:52.544789",
+          "created": "2026-04-09T17:07:52.705694",
+          "metadata_modified": "2026-05-08T17:40:32.109075",
+          "size": 482680,
+          "url": "https://ckan.pbh.gov.br/dataset/0e13bf71-5355-47ce-8607-966413b08c0a/resource/0773a6b9-b107-4692-9b85-760221ec3abb/download/pda_itbi_relatorio_202603.csv"
+        },
+        {
+          "id": "453b3f6d-ec7f-415c-af5e-c23d1f488e2a",
+          "name": "2026 - Fevereiro - ITBI Relatórios",
+          "format": "CSV",
+          "last_modified": "2026-03-23T10:49:27.751083",
+          "created": "2026-03-23T10:49:27.932323",
+          "metadata_modified": "2026-03-23T10:49:31.035142",
+          "size": 360257,
+          "url": "https://ckan.pbh.gov.br/dataset/0e13bf71-5355-47ce-8607-966413b08c0a/resource/453b3f6d-ec7f-415c-af5e-c23d1f488e2a/download/pda_itbi_relatorio_202602.csv"
+        },
+        {
+          "id": "2deb4632-f226-40a7-b8ac-89c6d9f8aff9",
+          "name": "2026 - Janeiro - ITBI Relatórios",
+          "format": "CSV",
+          "last_modified": "2026-02-25T11:04:17.714302",
+          "created": "2026-02-25T11:04:17.859671",
+          "metadata_modified": "2026-02-25T11:04:21.196162",
+          "size": 350316,
+          "url": "https://ckan.pbh.gov.br/dataset/0e13bf71-5355-47ce-8607-966413b08c0a/resource/2deb4632-f226-40a7-b8ac-89c6d9f8aff9/download/pda_itbi_relatorio_202601.csv"
+        },
+        {
+          "id": "c3dd25fd-ac34-4f3f-afcc-21589d64ce8a",
+          "name": "2025 - Dezembro - ITBI Relatórios",
+          "format": "CSV",
+          "last_modified": "2026-01-27T10:29:30.803018",
+          "created": "2026-01-27T10:29:30.984964",
+          "metadata_modified": "2026-01-27T10:29:34.422128",
+          "size": 416161,
+          "url": "https://ckan.pbh.gov.br/dataset/0e13bf71-5355-47ce-8607-966413b08c0a/resource/c3dd25fd-ac34-4f3f-afcc-21589d64ce8a/download/pda_itbi_relatorio_202512.csv"
+        },
+        {
+          "id": "9bd075e2-2abe-42d7-a1e2-b68a18245172",
+          "name": "2025 - Novembro - ITBI Relatórios",
+          "format": "CSV",
+          "last_modified": "2025-12-11T14:46:12.744583",
+          "created": "2025-12-11T14:46:12.904307",
+          "metadata_modified": "2025-12-11T14:46:17.499845",
+          "size": 403678,
+          "url": "https://ckan.pbh.gov.br/dataset/0e13bf71-5355-47ce-8607-966413b08c0a/resource/9bd075e2-2abe-42d7-a1e2-b68a18245172/download/pda_itbi_relatorio_202511.csv"
+        },
+        {
+          "id": "fbd1fe60-f838-4392-92c2-98cc09dfc81c",
+          "name": "2025 - Outubro - ITBI Relatórios",
+          "format": "CSV",
+          "last_modified": "2025-12-03T18:12:37.836087",
+          "created": "2025-12-03T18:12:37.964559",
+          "metadata_modified": "2025-12-03T18:12:41.677923",
+          "size": 483212,
+          "url": "https://ckan.pbh.gov.br/dataset/0e13bf71-5355-47ce-8607-966413b08c0a/resource/fbd1fe60-f838-4392-92c2-98cc09dfc81c/download/pda_itbi_relatorio_202510.csv"
+        },
+        {
+          "id": "cbdea14d-77de-4c32-a7db-3e327e09257c",
+          "name": "2025 - Setembro - ITBI Relatórios",
+          "format": "CSV",
+          "last_modified": "2025-12-03T18:10:43.551858",
+          "created": "2025-12-03T18:10:43.732638",
+          "metadata_modified": "2025-12-03T18:10:47.350006",
+          "size": 455273,
+          "url": "https://ckan.pbh.gov.br/dataset/0e13bf71-5355-47ce-8607-966413b08c0a/resource/cbdea14d-77de-4c32-a7db-3e327e09257c/download/pda_itbi_relatorio_202509.csv"
+        },
+        {
+          "id": "f4e60a70-3bd8-41dc-b031-42b5f3d1671a",
+          "name": "2025 - Agosto - ITBI Relatórios",
+          "format": "CSV",
+          "last_modified": "2025-12-03T18:08:34.904328",
+          "created": "2025-12-03T18:08:35.096710",
+          "metadata_modified": "2025-12-03T18:08:38.704072",
+          "size": 398271,
+          "url": "https://ckan.pbh.gov.br/dataset/0e13bf71-5355-47ce-8607-966413b08c0a/resource/f4e60a70-3bd8-41dc-b031-42b5f3d1671a/download/pda_itbi_relatorio_202508.csv"
+        },
+        {
+          "id": "9f8b1538-5f8b-469c-8728-f4902b28456e",
+          "name": "2025 - Julho - ITBI Relatórios",
+          "format": "CSV",
+          "last_modified": "2025-08-12T12:40:34.750524",
+          "created": "2025-08-12T12:40:34.960504",
+          "metadata_modified": "2025-08-12T12:40:40.397546",
+          "size": 447812,
+          "url": "https://ckan.pbh.gov.br/dataset/0e13bf71-5355-47ce-8607-966413b08c0a/resource/9f8b1538-5f8b-469c-8728-f4902b28456e/download/pda_itbi_relatorio_202507.csv"
+        },
+        {
+          "id": "6be6874d-6e20-4d68-a904-2351fc0f31f4",
+          "name": "2025 - Junho - ITBI Relatórios",
+          "format": "CSV",
+          "last_modified": "2025-07-11T14:59:03.441495",
+          "created": "2025-07-11T14:59:03.556594",
+          "metadata_modified": "2026-06-11T22:36:13.291455",
+          "size": 306837,
+          "url": "https://ckan.pbh.gov.br/dataset/0e13bf71-5355-47ce-8607-966413b08c0a/resource/6be6874d-6e20-4d68-a904-2351fc0f31f4/download/pda_itbi_relatorio_202506.csv"
+        },
+        {
+          "id": "0e353102-585d-4dfb-ab15-84550b550c61",
+          "name": "2025 - Maio - ITBI Relatórios",
+          "format": "CSV",
+          "last_modified": "2025-06-11T17:45:00.214361",
+          "created": "2025-06-11T17:45:00.330547",
+          "metadata_modified": "2026-06-11T22:36:13.291328",
+          "size": 407297,
+          "url": "https://ckan.pbh.gov.br/dataset/0e13bf71-5355-47ce-8607-966413b08c0a/resource/0e353102-585d-4dfb-ab15-84550b550c61/download/pda_itbi_relatorio_202505.csv"
+        },
+        {
+          "id": "dad2d5af-d9c2-4e09-9766-7f01387fbd9a",
+          "name": "2025 - Abril - ITBI Relatórios",
+          "format": "CSV",
+          "last_modified": "2025-05-12T18:15:12.033786",
+          "created": "2025-05-12T18:15:12.175219",
+          "metadata_modified": "2026-06-11T22:36:12.110497",
+          "size": 424464,
+          "url": "https://ckan.pbh.gov.br/dataset/0e13bf71-5355-47ce-8607-966413b08c0a/resource/dad2d5af-d9c2-4e09-9766-7f01387fbd9a/download/pda_itbi_relatorio_202504.csv"
+        },
+        {
+          "id": "df8c42ee-166f-4e5d-9eb3-69fc00f3ae57",
+          "name": "2025 - Março - ITBI Relatórios",
+          "format": "CSV",
+          "last_modified": "2025-04-09T17:52:43.639346",
+          "created": "2025-04-09T17:52:44.113272",
+          "metadata_modified": "2025-04-09T17:52:56.444792",
+          "size": 382893,
+          "url": "https://ckan.pbh.gov.br/dataset/0e13bf71-5355-47ce-8607-966413b08c0a/resource/df8c42ee-166f-4e5d-9eb3-69fc00f3ae57/download/pda_itbi_relatorio_202503.csv"
+        },
+        {
+          "id": "23e019f9-6537-4561-9935-ca7d19ae3b6b",
+          "name": "2025 - Fevereiro - ITBI Relatórios",
+          "format": "CSV",
+          "last_modified": "2025-03-31T12:25:57.286695",
+          "created": "2025-03-31T12:25:59.259836",
+          "metadata_modified": "2025-03-31T12:26:28.197506",
+          "size": 436273,
+          "url": "https://ckan.pbh.gov.br/dataset/0e13bf71-5355-47ce-8607-966413b08c0a/resource/23e019f9-6537-4561-9935-ca7d19ae3b6b/download/pda_itbi_relatorio_202502.csv"
+        },
+        {
+          "id": "78c33612-ebf5-4a25-af35-d3065f056579",
+          "name": "2025 - Janeiro - ITBI Relatórios",
+          "format": "CSV",
+          "last_modified": "2025-02-25T13:30:52.410462",
+          "created": "2025-02-25T13:30:53.804715",
+          "metadata_modified": "2026-06-11T22:36:06.556541",
+          "size": 459729,
+          "url": "https://ckan.pbh.gov.br/dataset/0e13bf71-5355-47ce-8607-966413b08c0a/resource/78c33612-ebf5-4a25-af35-d3065f056579/download/pda_itbi_relatorio_202501.csv"
+        },
+        {
+          "id": "af6d7c58-e1d2-4fab-8d9a-487dddc30a20",
+          "name": "2024 - Dezembro - ITBI Relatórios",
+          "format": "CSV",
+          "last_modified": "2025-01-17T15:10:45.429453",
+          "created": "2025-01-17T15:10:45.715662",
+          "metadata_modified": "2026-06-11T22:36:05.494896",
+          "size": 412690,
+          "url": "https://ckan.pbh.gov.br/dataset/0e13bf71-5355-47ce-8607-966413b08c0a/resource/af6d7c58-e1d2-4fab-8d9a-487dddc30a20/download/pda_itbi_relatorio_202412.csv"
+        },
+        {
+          "id": "2e0419d2-068b-43a7-8b3b-ad3b4f3fefd9",
+          "name": "Dicionário de Dados ITBI Relatórios atualizado em 01/2025",
+          "format": "PDF",
+          "last_modified": "2025-01-09T14:44:22.592662",
+          "created": "2025-01-09T14:44:22.692329",
+          "metadata_modified": "2025-01-17T15:10:45.524165",
+          "size": 511833,
+          "url": "https://ckan.pbh.gov.br/dataset/0e13bf71-5355-47ce-8607-966413b08c0a/resource/2e0419d2-068b-43a7-8b3b-ad3b4f3fefd9/download/dicionario_de_dados_atualizado_2025_01.pdf"
+        },
+        {
+          "id": "97db6e95-141a-4402-aa60-50dd06ae9340",
+          "name": "2024 - Novembro  -  ITBI Relatórios",
+          "format": "CSV",
+          "last_modified": "2024-12-16T14:45:07.679972",
+          "created": "2024-12-16T14:45:07.794456",
+          "metadata_modified": "2025-01-09T14:44:22.655585",
+          "size": 404129,
+          "url": "https://ckan.pbh.gov.br/dataset/0e13bf71-5355-47ce-8607-966413b08c0a/resource/97db6e95-141a-4402-aa60-50dd06ae9340/download/pda_itbi_relatorio_202411.csv"
+        },
+        {
+          "id": "f5c13859-c3ee-4e3e-9c34-c6215f49a4a5",
+          "name": "2024 - Outubro - ITBI Relatórios",
+          "format": "CSV",
+          "last_modified": "2024-11-28T17:14:51.953918",
+          "created": "2024-11-28T17:14:52.291558",
+          "metadata_modified": "2026-06-11T22:35:57.894321",
+          "size": 432820,
+          "url": "https://ckan.pbh.gov.br/dataset/0e13bf71-5355-47ce-8607-966413b08c0a/resource/f5c13859-c3ee-4e3e-9c34-c6215f49a4a5/download/pda_itbi_relatorio_202410.csv"
+        },
+        {
+          "id": "f582a331-9608-49a2-be3b-a5a5aa19ecff",
+          "name": "2024 - Setembro - ITBI Relatórios",
+          "format": "CSV",
+          "last_modified": "2024-10-16T19:43:58.120587",
+          "created": "2024-10-16T19:43:58.258328",
+          "metadata_modified": "2024-11-28T17:14:52.169006",
+          "size": 468117,
+          "url": "https://ckan.pbh.gov.br/dataset/0e13bf71-5355-47ce-8607-966413b08c0a/resource/f582a331-9608-49a2-be3b-a5a5aa19ecff/download/pda_itbi_relatorio_202409.csv"
+        },
+        {
+          "id": "aa948bd0-9554-4e33-87f7-eb61ef0d2903",
+          "name": "2024 - Agosto - ITBI Relatórios",
+          "format": "CSV",
+          "last_modified": "2024-09-12T14:24:55.019499",
+          "created": "2024-09-12T14:24:55.276507",
+          "metadata_modified": "2026-06-11T22:35:56.241250",
+          "size": 509568,
+          "url": "https://ckan.pbh.gov.br/dataset/0e13bf71-5355-47ce-8607-966413b08c0a/resource/aa948bd0-9554-4e33-87f7-eb61ef0d2903/download/pda_itbi_relatorio_202408.csv"
+        },
+        {
+          "id": "1520a5dc-858a-4eca-89bd-54964c273ce7",
+          "name": "2024 - Julho - ITBI Relatórios",
+          "format": "CSV",
+          "last_modified": "2024-09-04T11:44:51.283464",
+          "created": "2024-08-28T17:29:20.983022",
+          "metadata_modified": "2024-09-04T11:44:54.133440",
+          "size": 417625,
+          "url": "https://ckan.pbh.gov.br/dataset/0e13bf71-5355-47ce-8607-966413b08c0a/resource/1520a5dc-858a-4eca-89bd-54964c273ce7/download/pda_itbi_relatorio_202407_corrigido.csv"
+        },
+        {
+          "id": "139e6fa9-b2d1-4eec-b1e8-bf5e966211bd",
+          "name": "Dicionário de Dados ITBI Relatórios atualizado em 08/2024",
+          "format": "PDF",
+          "last_modified": "2024-08-30T17:25:19.366878",
+          "created": "2024-08-30T17:25:19.496787",
+          "metadata_modified": "2024-08-30T17:27:20.243053",
+          "size": 413020,
+          "url": "https://ckan.pbh.gov.br/dataset/0e13bf71-5355-47ce-8607-966413b08c0a/resource/139e6fa9-b2d1-4eec-b1e8-bf5e966211bd/download/dicionario_de_dados_itbi_relatorios_atualizado_2024_08.pdf"
+        },
+        {
+          "id": "b21f9785-6b4c-43a1-bd66-dbf89e63efe7",
+          "name": "2024 - Junho - ITBI Relatórios",
+          "format": "CSV",
+          "last_modified": "2024-07-22T15:03:41.857596",
+          "created": "2024-07-22T15:03:41.949105",
+          "metadata_modified": "2024-08-28T17:29:20.933618",
+          "size": 348461,
+          "url": "https://ckan.pbh.gov.br/dataset/0e13bf71-5355-47ce-8607-966413b08c0a/resource/b21f9785-6b4c-43a1-bd66-dbf89e63efe7/download/pda_itbi_relatorio_202406.csv"
+        },
+        {
+          "id": "7f8955aa-0b30-4157-bbc2-7dd444941728",
+          "name": "01/2008 a 05/2024 - ITBI Relatórios",
+          "format": "CSV",
+          "last_modified": "2024-07-15T14:38:07.595395",
+          "created": "2024-07-15T14:38:07.645845",
+          "metadata_modified": "2026-06-11T22:36:13.289091",
+          "size": 80660705,
+          "url": "https://ckan.pbh.gov.br/dataset/0e13bf71-5355-47ce-8607-966413b08c0a/resource/7f8955aa-0b30-4157-bbc2-7dd444941728/download/pda_itbi_relatorio_200801_a_202405.csv"
+        },
+        {
+          "id": "f925acff-c470-41f0-b4aa-a0e6bece5f20",
+          "name": "Dicionário de Dados ITBI Relatórios",
+          "format": "PDF",
+          "last_modified": "2024-07-15T14:33:28.773796",
+          "created": "2024-07-15T14:33:28.824017",
+          "metadata_modified": "2024-07-15T14:33:29.049114",
+          "size": 405905,
+          "url": "https://ckan.pbh.gov.br/dataset/0e13bf71-5355-47ce-8607-966413b08c0a/resource/f925acff-c470-41f0-b4aa-a0e6bece5f20/download/dicionario_de_dados_atualizado_2024_05.pdf"
+        }
+      ],
+      "status": "ok"
     },
     "fortaleza": {
       "name": "Fortaleza",
@@ -106,18 +452,18 @@
       "dataset_id": "32608ed2-e4ad-4cd2-b7bc-deea35dd189f",
       "dataset_title": "Imposto sobre Transmissão de Bens Imóveis (ITBI)",
       "metadata_created": "2024-02-15T19:26:54.162306",
-      "metadata_modified": "2026-10-26T10:23:14.632323",
+      "metadata_modified": "2026-12-18T11:26:18.500598",
       "resources_count": 1,
       "resources": [
         {
           "id": "46324d49-9809-4d32-8e5c-b4b570f067ce",
           "name": "Imposto sobre Transmissão de Bens Imóveis (ITBI)",
           "format": "CSV",
-          "last_modified": "2026-10-19T17:24:10.072861",
+          "last_modified": "2026-12-18T11:26:18.466330",
           "created": "2024-02-15T19:27:29.727954",
-          "metadata_modified": "2026-10-19T17:24:10.116766",
-          "size": 41851304,
-          "url": "https://dados.fortaleza.ce.gov.br/dataset/32608ed2-e4ad-4cd2-b7bc-deea35dd189f/resource/46324d49-9809-4d32-8e5c-b4b570f067ce/download/dados_abertos_itbi_transacoes_imobiliarias.csv"
+          "metadata_modified": "2026-12-18T11:26:18.519881",
+          "size": 80918787,
+          "url": "https://dados.fortaleza.ce.gov.br/dataset/32608ed2-e4ad-4cd2-b7bc-deea35dd189f/resource/46324d49-9809-4d32-8e5c-b4b570f067ce/download/dados_abertos_itbi_transasoes_imobiliarias.csv"
         }
       ],
       "status": "ok"
