@@ -21,7 +21,7 @@
 <div class="form">
 <h2>Dados do financiamento</h2>
 <div class="field"><label for="saldo">Saldo devedor atual (R$)</label><input id="saldo" inputmode="decimal" value="400.000,00"></div>
-<div class="field"><label for="parcelaAtual">Prestação atual (R$)</label><input id="parcelaAtual" inputmode="decimal" value=""><small>Informe o valor da prestação mensal atual, sem incluir valores extraordinários. Se deixar em branco, o simulador estima pelo sistema e pelos dados informados.</small></div>
+<div class="field"><label for="parcelaAtual">Prestação financeira atual (R$)</label><input id="parcelaAtual" inputmode="decimal" value=""><small>Informe a parte da prestação referente ao financiamento, sem seguros MIP/DFI, tarifas ou encargos. Se deixar em branco, o simulador estima pelo sistema e pelos dados informados.</small></div>
 <div class="two"><div class="field"><label for="juros">Juros do financiamento (% a.a.)</label><input id="juros" inputmode="decimal" value="11,5"></div><div class="field"><label for="prazo">Prazo restante (meses)</label><input id="prazo" type="number" min="1" max="600" step="1" value="360"><small>Digite quantos meses faltam para quitar o financiamento.</small></div></div>
 <div class="field"><label>Sistema de amortização</label><div class="seg" id="sistema"><button type="button" class="active" data-v="SAC">SAC</button><button type="button" data-v="PRICE">PRICE</button></div></div>
 <div class="field"><label for="extra">Valor extra para amortizar (R$)</label><input id="extra" inputmode="decimal" value="1.000,00"><small>Valor adicional pago todo mês, além da prestação normal.</small></div>
@@ -115,7 +115,7 @@ function simularInvestimento(meses,extra,aporte,mesAporte,taxaAnual,aliquota,mes
 function calcular(){
  const saldo=n("saldo"),juros=n("juros")/100,months=Number(document.getElementById("prazo").value),parcelaAtual=n("parcelaAtual"),extra=n("extra"),one=n("aporte"),oneMonth=Math.max(1,Math.min(months,Number(document.getElementById("mesaporte").value)||1));const cdiPct=n("cdi")/100,percentualCdi=n("percentualCdi")/100,ir=Number(document.getElementById("ir").value);
  if(saldo<=0||juros<0||juros>1||!Number.isFinite(months)||!Number.isInteger(months)||months<1||months>600||extra<0||one<0||parcelaAtual<0||cdiPct<0||cdiPct>3||percentualCdi<0||percentualCdi>3){alert("Confira os valores informados. O prazo deve estar entre 1 e 600 meses e as taxas de investimento devem ser válidas.");return}
- const rate=Math.pow(1+juros,1/12)-1,base=baseSim(saldo,rate,months,parcelaAtual),rp=simulate("reduceTerm",saldo,rate,months,extra,one,oneMonth,parcelaAtual),rv=simulate("reducePayment",saldo,rate,months,extra,one,oneMonth,parcelaAtual);
+ const rate=Math.pow(1+juros,1/12)-1;if(parcelaAtual>0&&parcelaAtual<=saldo*rate){alert("A prestação informada precisa ser maior que os juros do mês para amortizar o saldo devedor.");return}const base=baseSim(saldo,rate,months,parcelaAtual),rp=simulate("reduceTerm",saldo,rate,months,extra,one,oneMonth,parcelaAtual),rv=simulate("reducePayment",saldo,rate,months,extra,one,oneMonth,parcelaAtual);
  const ep=Math.max(0,base.interest-rp.interest),ev=Math.max(0,base.interest-rv.interest);
  document.getElementById("economiaPrazo").textContent=fmt.format(ep);
  document.getElementById("jurosBase").textContent=fmt.format(base.interest);
