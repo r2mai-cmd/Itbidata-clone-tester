@@ -6,6 +6,9 @@
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 
 <title>Estatísticas de Transações Imobiliárias — itbidata</title>
+<meta name="description" content="Explore dados públicos de transações imobiliárias por cidade, bairro e período. Consulte a cobertura histórica, entenda os indicadores e compare valores de ITBI com cautela.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://itbidata.com.br/estatisticas.html">
 <!-- Removido: style.css não existe no diretório docs; os estilos estão em dashboard.css e no bloco inline. -->
 <link href="dashboard.css" rel="stylesheet"/>
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
@@ -184,19 +187,48 @@
 </div>
 </div>
 </section>
+<section class="resumo-bases" aria-labelledby="resumo-bases-titulo">
+  <h2 id="resumo-bases-titulo">Cobertura das bases estatísticas</h2>
+  <p>O painel reúne séries históricas de cinco municípios. A tabela resume os períodos e o volume de registros considerados nos arquivos estatísticos atualmente publicados.</p>
+  <div class="tabela-responsiva">
+    <table>
+      <caption>Resumo das séries estatísticas por município</caption>
+      <thead><tr><th scope="col">Município</th><th scope="col">Período disponível</th><th scope="col">Último mês na série</th><th scope="col">Bairros/áreas</th><th scope="col">Registros na série*</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Porto Alegre — RS</th><td>2020–2026</td><td>Dezembro/2026</td><td>99</td><td>192.174</td></tr>
+        <tr><th scope="row">São Paulo — SP</th><td>2020–2026</td><td>Agosto/2026</td><td>200</td><td>520.175</td></tr>
+        <tr><th scope="row">Belo Horizonte — MG</th><td>2018–2026</td><td>Junho/2026</td><td>309</td><td>186.615</td></tr>
+        <tr><th scope="row">Fortaleza — CE</th><td>2022–2026</td><td>Junho/2026</td><td>114</td><td>7.564</td></tr>
+        <tr><th scope="row">Recife — PE</th><td>2016–2026</td><td>Setembro/2026</td><td>91</td><td>28.602</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="nota-metodologica"><small>* Soma das quantidades de transações nas agregações mensais por bairro dos arquivos estatísticos publicados. Não equivale a um censo completo do mercado imobiliário. Os dados podem ser corrigidos ou ampliados pelas fontes municipais. A consulta por endereço também inclui Vitória — ES, ainda não contemplada neste painel estatístico.</small></p>
+</section>
+<style>
+.resumo-bases{margin:22px 0;padding:20px;background:#fff;border:1px solid #e5e7eb;border-radius:14px}
+.resumo-bases h2{margin:0 0 8px;color:#263238;font-size:1.35rem}
+.resumo-bases p{color:#4b5563;line-height:1.6}
+.tabela-responsiva{overflow-x:auto;margin:14px 0}
+.resumo-bases table{width:100%;border-collapse:collapse;min-width:620px;font-size:.92rem}
+.resumo-bases th,.resumo-bases td{padding:10px 12px;border-bottom:1px solid #e5e7eb;text-align:left;white-space:nowrap}
+.resumo-bases thead th{background:#f3f5f6;color:#263238}
+.resumo-bases tbody th{font-weight:650}
+.resumo-bases .nota-metodologica{margin-bottom:0}
+</style>
 <!-- Cards de Métricas -->
 <section class="grid-kpis">
 <div class="cartao kpi">
 <span class="kpi-titulo">M² MÉDIO NO PERÍODO</span>
-<strong class="kpi-valor" id="kpi-m2">R$ 0,00</strong>
+<strong class="kpi-valor" id="kpi-m2">—</strong>
 </div>
 <div class="cartao kpi">
 <span class="kpi-titulo">TICKET MÉDIO</span>
-<strong class="kpi-valor" id="kpi-ticket">R$ 0,00</strong>
+<strong class="kpi-valor" id="kpi-ticket">—</strong>
 </div>
 <div class="cartao kpi">
 <span class="kpi-titulo">TRANSAÇÕES NO PERÍODO</span>
-<strong class="kpi-valor" id="kpi-transacoes">0</strong>
+<strong class="kpi-valor" id="kpi-transacoes">—</strong>
 </div>
 </section>
 <!-- Gráficos -->
