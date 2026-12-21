@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Custo Real do Financiamento — itbidata</title>
+<meta name="description" content="Calcule o custo real de um financiamento imobiliário, trazendo as parcelas a valor presente e projetando o valor futuro do imóvel.">
+<meta name="robots" content="index, follow">
+<link rel="icon" href="./favicon.png" type="image/png">
+<link rel="canonical" href="https://itbidata.com.br/custo-real-financiamento.html">
+<style>
+:root{--dark:#34383D;--dark2:#41464A;--paper:#EDE9DE;--ink:#24231F;--muted:#6B6A63;--orange:#F0913A;--orange2:#D9762A;--line:#D8CFB8;--white:#F5F3ED;--teal:#4FBFB8;--green:#287b59;--red:#a3372a;--font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--dark);color:var(--white);font-family:var(--font);min-height:100vh}
+a{color:inherit}.barra{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;background:var(--dark2)}.marca{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:1.15rem}.marca img{width:38px;height:38px;border-radius:50%;background:#fff}.marca span span{color:var(--teal);font-weight:400}.nav{display:flex;gap:8px}.nav a,.voltar{padding:8px 12px;border:1px solid #ffffff40;border-radius:30px;text-decoration:none;font-size:.78rem;font-weight:700}.nav a:hover,.voltar:hover{background:#ffffff16}
+.hero{padding:36px max(4vw,22px);background:linear-gradient(90deg,#171d22eF,#171d2280),url('./banner.jpg') center 65%/cover}.hero h1{margin:0;font-size:clamp(1.5rem,3vw,2.15rem);text-transform:uppercase}.hero p{margin:8px 0 0;color:#ffffffd9;max-width:75ch;line-height:1.5}
+.container{max-width:1180px;margin:auto;padding:26px 22px 48px;display:grid;gap:24px}.voltar{display:inline-block;width:max-content;margin-bottom:0}
+.grid{display:grid;grid-template-columns:1fr 1fr;background:var(--paper);color:var(--ink);border-radius:16px;overflow:hidden;box-shadow:0 8px 24px #0005}.form{padding:28px;border-right:1px solid var(--line)}.results{padding:28px;background:#f7f5ef;display:flex;flex-direction:column;justify-content:center}
+h2{font-size:1.12rem;margin:0 0 18px;text-transform:uppercase}.field{margin-bottom:17px}.field label{display:block;font-size:.72rem;letter-spacing:.07em;text-transform:uppercase;font-weight:800;color:var(--muted);margin-bottom:6px}.field input,.field select{width:100%;padding:9px 0;border:0;border-bottom:1px solid var(--line);background:transparent;font:600 1.05rem var(--font);color:var(--ink);outline:none;border-radius:0}.field input:focus,.field select:focus{border-bottom:2px solid var(--orange)}.field small{display:block;color:var(--muted);font-size:.72rem;margin-top:5px;line-height:1.4}.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}.seg button,.action{border:1px solid #d0c8b5;border-radius:8px;padding:11px;background:#e4dfd2;color:var(--ink);font-weight:800;cursor:pointer}.seg button.active{background:var(--orange);color:white;border-color:var(--orange)}.action{width:100%;margin-top:6px;background:linear-gradient(var(--orange),var(--orange2));color:white;border:0;text-transform:uppercase;letter-spacing:.06em}.reset{border:0;background:none;color:var(--muted);font-weight:800;cursor:pointer;margin-top:12px;padding:7px 0}
+.big{background:white;border-left:4px solid var(--orange);border-radius:12px;padding:20px;margin-bottom:14px;box-shadow:0 2px 8px #0000000d}.eyebrow{font-size:.74rem;color:var(--muted);font-weight:800;text-transform:uppercase}.big strong{display:block;font:800 clamp(1.5rem,4vw,2rem) var(--mono);margin:7px 0;color:var(--ink);overflow-wrap:anywhere}.big small{color:var(--muted)}.metric{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px solid #00000012;font-size:.85rem}.metric:last-child{border:0}.metric span:first-child{color:var(--muted);font-weight:650}.metric b{text-align:right;font-family:var(--mono);font-size:.84rem}
+.panel{background:var(--paper);color:var(--ink);border-radius:16px;padding:26px;box-shadow:0 8px 24px #0005}.panel h2{margin-bottom:8px}.intro{color:var(--muted);font-size:.86rem;line-height:1.55;margin:0 0 18px}.chart-wrap{height:290px;position:relative}canvas{width:100%;height:100%;display:block}
+.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:.83rem;min-width:600px}th,td{text-align:right;padding:11px 10px;border-bottom:1px solid #00000012;white-space:nowrap}th:first-child,td:first-child{text-align:left}th{color:var(--muted);font-size:.72rem;text-transform:uppercase}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.mini{background:white;border-radius:10px;padding:15px}.mini span{display:block;color:var(--muted);font-size:.72rem;font-weight:750;text-transform:uppercase}.mini b{display:block;font:800 1.15rem var(--mono);margin-top:8px;overflow-wrap:anywhere}
+.note{background:#252a2e;border-left:4px solid var(--orange);padding:16px 18px;border-radius:8px;color:#f5f3edc9;font-size:.82rem;line-height:1.6}.note strong{color:white}
+.footer{text-align:center;color:#f5f3ed99;font-size:.76rem;padding:24px;line-height:1.5}
+@media(max-width:820px){.grid{grid-template-columns:1fr}.form{border-right:0;border-bottom:1px solid var(--line)}.cards{grid-template-columns:1fr 1fr}}@media(max-width:520px){.barra{padding:12px 14px}.nav a{font-size:.68rem;padding:7px 9px}.container{padding:18px 14px 36px;gap:18px}.form,.results,.panel{padding:20px}.two{grid-template-columns:1fr;gap:0}.cards{grid-template-columns:1fr}.hero{padding:28px 18px}.metric{font-size:.8rem}.metric b{font-size:.78rem}}
+</style>
+</head>
+<body>
+<div class="barra"><a class="marca" href="index.html"><img src="./favicon.png" alt="itbidata"><span>itbi<span>data</span></span></a><nav class="nav"><a href="simulador-financiamento.html">Financiamento</a><a href="index.html">Início</a></nav></div>
+<header class="hero"><h1>Custo real do financiamento</h1><p>Descubra quanto as parcelas representam em dinheiro de hoje, projete o valor futuro do imóvel e compare o custo da compra com o patrimônio acumulado.</p></header>
+<main class="container">
+<a class="voltar" href="simulador-financiamento.html">← Voltar ao simulador de financiamento</a>
+<section class="grid">
+<div class="form">
+<h2>Parâmetros da simulação</h2>
+<div class="field"><label for="preco">Valor atual do imóvel (R$)</label><input id="preco" inputmode="decimal" value="450.000,00"></div>
+<div class="field"><label for="entrada">Entrada (R$)</label><input id="entrada" inputmode="decimal" value="100.000,00"></div>
+<div class="field"><label>Sistema de amortização</label><div class="seg" id="sistema"><button type="button" class="active" data-sistema="SAC">SAC</button><button type="button" data-sistema="PRICE">PRICE</button></div></div>
+<div class="field"><label for="prazo">Prazo do financiamento</label><select id="prazo"><option value="5">5 anos</option><option value="10">10 anos</option><option value="15">15 anos</option><option value="20">20 anos</option><option value="25">25 anos</option><option value="30">30 anos</option><option value="35" selected>35 anos</option></select></div>
+<div class="two">
+<div class="field"><label for="juros">Juros contratuais (% a.a.)</label><input id="juros" inputmode="decimal" value="13,5"></div>
+<div class="field"><label for="indexador">TR / indexador (% a.a.)</label><input id="indexador" inputmode="decimal" value="2,0"><small>Hipótese média anual para corrigir saldo e parcelas no modelo simplificado.</small></div>
+</div>
+<div class="two">
+<div class="field"><label for="inflacao">Inflação média (% a.a.)</label><input id="inflacao" inputmode="decimal" value="4,0"><small>Usada para descontar cada prestação a valor presente.</small></div>
+<div class="field"><label for="valorizacao">Valorização real do imóvel (% a.a.)</label><input id="valorizacao" inputmode="decimal" value="0,0"><small>Adicional à inflação. Zero significa apenas acompanhar a inflação.</small></div>
+</div>
+<button class="action" id="calcular" type="button">Calcular custo real</button><button class="reset" id="limpar" type="button">↺ Restaurar valores iniciais</button>
+</div>
+<div class="results">
+<div class="big"><div class="eyebrow">Custo total em dinheiro de hoje</div><strong id="vpTotal">R$ 0,00</strong><small>Entrada + valor presente de todas as parcelas</small></div>
+<div class="metric"><span>Valor presente das parcelas</span><b id="vpParcelas">R$ 0,00</b></div>
+<div class="metric"><span>Entrada (valor de hoje)</span><b id="vpEntrada">R$ 0,00</b></div>
+<div class="metric"><span>Total nominal das parcelas</span><b id="nominal">R$ 0,00</b></div>
+<div class="metric"><span>Juros contratuais estimados</span><b id="jurosTotal">R$ 0,00</b></div>
+<div class="metric"><span>Primeira / última prestação</span><b id="parcelas">R$ 0,00 / R$ 0,00</b></div>
+</div>
+</section>
+<section class="panel">
+<h2>Projeção do patrimônio imobiliário</h2><p class="intro">O valor futuro considera a inflação informada e a valorização real adicional. A projeção é nominal, isto é, expressa em reais do último ano.</p>
+<div class="cards">
+<div class="mini"><span>Valor atual do imóvel</span><b id="valorAtual">R$ 0,00</b></div>
+<div class="mini"><span>Valor futuro estimado</span><b id="valorFuturo">R$ 0,00</b></div>
+<div class="mini"><span>Valorização nominal acumulada</span><b id="ganhoNominal">0,0%</b></div>
+</div>
+</section>
+<section class="panel"><h2>Evolução ao longo do financiamento</h2><p class="intro">Comparação entre o saldo devedor projetado e o valor estimado do imóvel em cada ano.</p><div class="chart-wrap"><canvas id="grafico"></canvas></div></section>
+<section class="panel"><h2>Fluxo anual resumido</h2><p class="intro">Valores nominais no respectivo ano. O valor presente é calculado individualmente para cada prestação mensal, não pela média anual.</p><div class="table-wrap"><table><thead><tr><th>Ano</th><th>Saldo devedor</th><th>Parcelas no ano</th><th>VP das parcelas do ano</th><th>Valor estimado do imóvel</th></tr></thead><tbody id="tabela"></tbody></table></div></section>
+<div class="note"><strong>Metodologia e limitações:</strong> cálculo estimativo, sem vínculo com a Caixa ou qualquer instituição financeira. A taxa anual é convertida em taxa mensal equivalente. O indexador informado corrige o saldo antes do cálculo mensal da prestação, seguindo uma aproximação semelhante à usada no simulador ItbiData. A inflação é aplicada como taxa de desconto mensal equivalente sobre cada parcela. A TR futura é incerta e pode variar mês a mês; seguros, tarifas, MIP/DFI, custos de cartório, impostos e eventuais mudanças contratuais não estão incluídos. O resultado não substitui o CET nem o cronograma oficial do banco.</div>
+</main>
+<footer class="footer">itbidata · Ferramenta educacional de planejamento imobiliário</footer>
+<script>
+(function(){
+"use strict";
+var fmt=new Intl.NumberFormat("pt-BR",{style:"currency",currency:"BRL",maximumFractionDigits:2});
+var pct=new Intl.NumberFormat("pt-BR",{minimumFractionDigits:1,maximumFractionDigits:1});
+var sistema="SAC";
+function num(id){var s=document.getElementById(id).value.trim().replace(/\./g,"").replace(",",".");var v=Number(s);return Number.isFinite(v)?v:0}
+function moneyInput(el){var d=el.value.replace(/\D/g,"");el.value=d?(Number(d)/100).toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2}):""}
+["preco","entrada"].forEach(function(id){var el=document.getElementById(id);el.addEventListener("input",function(){moneyInput(el)});});
+document.querySelectorAll("#sistema button").forEach(function(b){b.addEventListener("click",function(){document.querySelectorAll("#sistema button").forEach(function(x){x.classList.remove("active")});b.classList.add("active");sistema=b.dataset.sistema;calcular()})});
+function calcular(){
+var preco=num("preco"),entrada=num("entrada"),juros=num("juros")/100,idx=num("indexador")/100,ipca=num("inflacao")/100,real=num("valorizacao")/100,n=Math.max(1,Number(document.getElementById("prazo").value)*12);
+if(preco<=0||entrada<0||entrada>=preco||juros<0||idx<=-1||ipca<=-1||real<=-1){alert("Confira os valores. A entrada deve ser menor que o valor do imóvel e as taxas devem ser válidas.");return}
+var saldo=preco-entrada,principal=saldo,im= Math.pow(1+juros,1/12)-1,ix=Math.pow(1+idx,1/12)-1,disc=Math.pow(1+ipca,1/12)-1,realM=Math.pow(1+real,1/12)-1,precoM=Math.pow(1+ipca,1/12)*(1+realM);
+var pbase=im===0?principal/n:principal*(im*Math.pow(1+im,n))/(Math.pow(1+im,n)-1);
+var nominal=0,jurosTotal=0,vpParcelas=0,first=0,last=0,annual={},saldos=[saldo],imoveis=[preco];
+for(var m=1;m<=n;m++){
+saldo*=1+ix;
+var j=saldo*im, amort,prest;
+if(sistema==="SAC"){amort=saldo/(n-m+1);prest=amort+j}
+else{prest=pbase*Math.pow(1+ix,m);amort=prest-j;if(m===n){amort=saldo;prest=amort+j}if(amort<0){amort=0;prest=j}}
+if(m===1)first=prest;if(m===n)last=prest;
+nominal+=prest;jurosTotal+=j;
+var vp=prest/Math.pow(1+disc,m);vpParcelas+=vp;
+var ano=Math.ceil(m/12);if(!annual[ano])annual[ano]={parcelas:0,vp:0};annual[ano].parcelas+=prest;annual[ano].vp+=vp;
+saldo=Math.max(0,saldo-amort);
+if(m%12===0||m===n){saldos.push(saldo);imoveis.push(preco*Math.pow(precoM,m))}
+}
+var futuro=preco*Math.pow(precoM,n),vpTotal=entrada+vpParcelas,ganho=(futuro/preco-1)*100;
+document.getElementById("vpTotal").textContent=fmt.format(vpTotal);
+document.getElementById("vpParcelas").textContent=fmt.format(vpParcelas);
+document.getElementById("vpEntrada").textContent=fmt.format(entrada);
+document.getElementById("nominal").textContent=fmt.format(nominal);
+document.getElementById("jurosTotal").textContent=fmt.format(jurosTotal);
+document.getElementById("parcelas").textContent=fmt.format(first)+" / "+fmt.format(last);
+document.getElementById("valorAtual").textContent=fmt.format(preco);
+document.getElementById("valorFuturo").textContent=fmt.format(futuro);
+document.getElementById("ganhoNominal").textContent=pct.format(ganho)+"%";
+var tbody=document.getElementById("tabela");tbody.innerHTML="";
+for(var y=1;y<saldos.length;y++){var yr=Math.min(y*12,n),row=annual[y]||{parcelas:0,vp:0},tr=document.createElement("tr");[String(y),fmt.format(saldos[y]),fmt.format(row.parcelas),fmt.format(row.vp),fmt.format(imoveis[y])].forEach(function(v){var td=document.createElement("td");td.textContent=v;tr.appendChild(td)});tbody.appendChild(tr)}
+desenhar(saldos,imoveis);
+}
+function desenhar(saldos,imoveis){
+var c=document.getElementById("grafico"),ctx=c.getContext("2d"),w=c.parentElement.clientWidth,h=270,dpr=window.devicePixelRatio||1;c.width=w*dpr;c.height=h*dpr;ctx.scale(dpr,dpr);ctx.clearRect(0,0,w,h);
+var max=Math.max.apply(null,imoveis.concat(saldos))*1.08;if(!max)max=1;var l=66,r=14,t=16,b=34,pw=w-l-r,ph=h-t-b;
+ctx.font="11px sans-serif";ctx.strokeStyle="#d8cfb8";ctx.fillStyle="#6b6a63";ctx.lineWidth=1;
+for(var g=0;g<=4;g++){var y=t+ph*g/4;ctx.beginPath();ctx.moveTo(l,y);ctx.lineTo(w-r,y);ctx.stroke();ctx.fillText((max*(1-g/4)/1000000).toFixed(1).replace(".",",")+" mi",3,y+4)}
+function line(arr,color){ctx.beginPath();ctx.strokeStyle=color;ctx.lineWidth=3;arr.forEach(function(v,i){var x=l+(arr.length===1?0:i/(arr.length-1))*pw,y=t+ph-(v/max)*ph;if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y)});ctx.stroke()}
+line(imoveis,"#287b59");line(saldos,"#F0913A");
+ctx.fillStyle="#6b6a63";ctx.textAlign="center";var step=Math.max(1,Math.ceil((saldos.length-1)/7));for(var a=0;a<saldos.length;a+=step)ctx.fillText("Ano "+a,l+a/(saldos.length-1||1)*pw,h-8);
+var leg=document.getElementById("legenda");if(leg)leg.textContent="■ Imóvel projetado   ■ Saldo devedor";
+}
+document.getElementById("calcular").addEventListener("click",calcular);
+document.getElementById("limpar").addEventListener("click",function(){document.getElementById("preco").value="450.000,00";document.getElementById("entrada").value="100.000,00";document.getElementById("prazo").value="35";document.getElementById("juros").value="13,5";document.getElementById("indexador").value="2,0";document.getElementById("inflacao").value="4,0";document.getElementById("valorizacao").value="0,0";sistema="SAC";document.querySelectorAll("#sistema button").forEach(function(b){b.classList.toggle("active",b.dataset.sistema==="SAC")});calcular()});
+window.addEventListener("resize",calcular);calcular();
+})();
+</script>
+</body>
+</html>
