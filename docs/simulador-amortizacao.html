@@ -64,7 +64,7 @@ function simulate(mode,initial,rate,months,extra,one,oneMonth){
   regular=Math.min(regular,bal+charge);principal=Math.min(bal,Math.max(0,regular-charge));
   if(m===1)first=regular;if(m===2)firstAfter=regular;
   let extraNow=extra+(m===oneMonth?one:0);
-  let due=bal+charge-principal;
+  let due=bal-principal;
   extraNow=Math.min(extraNow,Math.max(0,due));
   bal=Math.max(0,due-extraNow);
   interest+=charge;paid+=regular+extraNow;month=m;
